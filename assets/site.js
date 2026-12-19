@@ -87,6 +87,25 @@
     row.setAttribute("aria-label", row.dataset.place + ": " + h + " hours " + m + " minutes of daylight today");
   });
 
+  // ---- titles: rise and come into focus the first time they scroll into view ----
+  // Only runs when the <head> script added .reveal (motion allowed, observer available).
+  if (root.classList.contains("reveal")) {
+    window.__revealReady = true;
+    var reveal = new IntersectionObserver(function (entries) {
+      var i = 0;
+      entries.forEach(function (e) {
+        if (!(e.isIntersecting || e.intersectionRatio > 0)) return;
+        e.target.style.setProperty("--reveal-delay", (i++ * 0.09).toFixed(2) + "s");
+        e.target.classList.add("in-view");
+        reveal.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.2 });
+    document.querySelectorAll("main h1, main h2").forEach(function (el) { reveal.observe(el); });
+    document.addEventListener("animationend", function (e) {
+      if (e.animationName === "title-sweep") e.target.classList.add("swept");
+    });
+  }
+
   // ---- CV: save as PDF ----
   document.querySelectorAll("[data-print]").forEach(function (b) {
     b.addEventListener("click", function () { window.print(); });

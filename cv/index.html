@@ -6,7 +6,7 @@
   <title>CV — Cole Robulack</title>
   <meta name="description" content="Curriculum vitae of Cole Robulack: Electrical Engineering at UBC Okanagan, founder of Fireweed AI, research in Indigenous data governance and AI systems.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css?v=20261218b">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218f">
   <script>
     (function () {
       var d = document.documentElement, t, s;
@@ -19,6 +19,13 @@
         s = m >= 3 && m <= 4 ? "spring" : m >= 5 && m <= 7 ? "summer" : m >= 8 && m <= 9 ? "fall" : "winter";
       }
       d.dataset.season = s;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window &&
+          "IntersectionObserverEntry" in window && "isIntersecting" in IntersectionObserverEntry.prototype) {
+        d.classList.add("reveal");
+        var unhide = function () { if (!window.__revealReady) d.classList.remove("reveal"); };
+        document.addEventListener("DOMContentLoaded", unhide);
+        setTimeout(unhide, 2500);
+      }
     })();
   </script>
 </head>
@@ -202,11 +209,15 @@
 
     <h2>Awards</h2>
     <ul class="cv-list">
+      <li>Archibald (Archie) Bruce Scholarship Fund, Yukon Foundation (2026)</li>
+      <li>Future Generations Foundation Scholarship (2026)</li>
+      <li>Harry Johannes Memorial Fund, Yukon Foundation (2026)</li>
+      <li>Timothy Bierlmeier Scholarship, Yukon Foundation (2026)</li>
+      <li>Michael J Woods Scholarship Fund, Yukon Foundation (2024, 2026)</li>
+      <li>Dale Corman / Western Copper &amp; Gold Fund, Yukon Foundation (2023, 2024, 2026)</li>
       <li>Introba Indigenous Student Scholarship (2025)</li>
       <li>Northwestel Northern Futures Scholarship (2024, 2025)</li>
       <li>Yukon First Nations Chamber of Commerce Scholarship (2024)</li>
-      <li>Michael J. Woods Scholarship Fund (2024)</li>
-      <li>Dale Corman / Western Copper &amp; Gold Fund (2023, 2024)</li>
       <li>Porter Creek Citizen’s Association Scholarship (2024)</li>
     </ul>
 
@@ -226,6 +237,6 @@
     <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
   </main>
 </div>
-<script src="../assets/site.js?v=20261218b"></script>
+<script src="../assets/site.js?v=20261218f"></script>
 </body>
 </html>

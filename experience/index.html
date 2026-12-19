@@ -6,7 +6,7 @@
   <title>Experience &amp; Service — Cole Robulack</title>
   <meta name="description" content="Cole Robulack's ventures, engineering work, leadership and service.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css?v=20261218b">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218f">
   <script>
     (function () {
       var d = document.documentElement, t, s;
@@ -19,6 +19,13 @@
         s = m >= 3 && m <= 4 ? "spring" : m >= 5 && m <= 7 ? "summer" : m >= 8 && m <= 9 ? "fall" : "winter";
       }
       d.dataset.season = s;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window &&
+          "IntersectionObserverEntry" in window && "isIntersecting" in IntersectionObserverEntry.prototype) {
+        d.classList.add("reveal");
+        var unhide = function () { if (!window.__revealReady) d.classList.remove("reveal"); };
+        document.addEventListener("DOMContentLoaded", unhide);
+        setTimeout(unhide, 2500);
+      }
     })();
   </script>
 </head>
@@ -175,6 +182,6 @@
     <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
   </main>
 </div>
-<script src="../assets/site.js?v=20261218b"></script>
+<script src="../assets/site.js?v=20261218f"></script>
 </body>
 </html>

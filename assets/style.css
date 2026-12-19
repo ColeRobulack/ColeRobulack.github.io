@@ -51,6 +51,9 @@
   --fw-pod-op: 0;
   --fw-fluff: #ffffff;
   --fw-fluff-op: 0;
+
+  /* title reveal: colour of the light sweep */
+  --sweep: #db2777;
 }
 
 [data-theme="dark"] {
@@ -84,6 +87,7 @@
   --spring-green: #3b4a2a;
   --fall-gold: #5a4520;
   --fw-fluff: #e2e8f0;
+  --sweep: #fbcfe8;
 }
 
 /* seasons: set on <html> by the script in each page's <head> */
@@ -517,6 +521,65 @@ main p { margin: 0 0 1rem; }
   color: var(--muted);
 }
 
+/* ---------- title reveal ----------
+   Each title rises a little and comes into focus the first time it scrolls into
+   view, then a slow light sweeps across it once. The <head> script adds .reveal
+   to <html> only when motion is allowed and the browser has a working
+   IntersectionObserver, and removes it if site.js hasn't run (at DOMContentLoaded,
+   with a 2.5 s backstop), so titles can't stay hidden. site.js adds .in-view (with a
+   small stagger in --reveal-delay) and .swept once the sweep ends, which hands the
+   title back to normal text. Everything below is skipped when the visitor reduces
+   motion or uses forced colours, even if they switch mid-visit. */
+
+/* a link to a title (e.g. /#research) lands with room above it */
+main h1, main h2 { scroll-margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .reveal main h1,
+  .reveal main h2 {
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .reveal main h1:not(.in-view),
+  .reveal main h2:not(.in-view) {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(8px);
+  }
+
+  /* the sweep's box hugs the words, so the light crosses the text rather than the empty row */
+  .reveal main h1,
+  .reveal main h2:not(.year) { width: fit-content; max-width: 100%; }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .reveal main h1.in-view,
+    .reveal main h2.in-view:not(.year) {
+      background-image: linear-gradient(100deg, var(--text) 0%, var(--text) 42%, var(--sweep) 50%, var(--text) 58%, var(--text) 100%);
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+              background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: title-sweep 1.8s cubic-bezier(0.45, 0, 0.25, 1) 1 both;
+      animation-delay: calc(0.45s + var(--reveal-delay, 0s));
+    }
+    /* after the sweep: plain text again (keeps letter tails and text selection normal) */
+    .reveal main h1.in-view.swept,
+    .reveal main h2.in-view.swept:not(.year) {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
+  }
+}
+@keyframes title-sweep {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
+}
+
 /* ---------- fill the screen ----------
    Everything is sized in rem, and the root size grows with wide screens
    (16px up to about 1512px wide, then up to 28px), so the whole page scales.
@@ -592,6 +655,7 @@ main { max-width: 57.5rem; justify-self: center; }
 /* ---------- print (CV → PDF) ---------- */
 
 @media print {
+  .reveal main h1, .reveal main h2 { opacity: 1 !important; transform: none !important; filter: none !important; -webkit-text-fill-color: currentColor !important; background: none !important; animation: none !important; }
   @page { margin: 16mm 16mm 18mm; }
   :root, [data-theme="dark"] {
     --bg: #fff; --bg-soft: #fff; --text: #111; --muted: #555; --border: #ddd;
