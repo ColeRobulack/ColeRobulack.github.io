@@ -6,7 +6,7 @@
   <title>CV — Cole Robulack</title>
   <meta name="description" content="Curriculum vitae of Cole Robulack: Electrical Engineering at UBC Okanagan, founder of Fireweed AI, research in Indigenous data governance and AI systems.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css?v=20261218f">
+  <link rel="stylesheet" href="../assets/style.css?v=20261219b">
   <script>
     (function () {
       var d = document.documentElement, t, s;
@@ -95,13 +95,15 @@
    <div class="cv-top">
     <h1>Cole Robulack</h1>
     <div class="cv-actions">
-      <button class="button" type="button" data-print>
+      <a class="button" href="Cole-Robulack-CV.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        Save as PDF
-      </button>
+        Download PDF
+      </a>
+      <button class="button button-quiet" type="button" data-print>Print this page</button>
       <span class="cv-updated">Updated December 2026</span>
     </div>
     <p class="cv-contact">cole@fireweedai.ca · Kelowna, BC and Whitehorse, YT · linkedin.com/in/cole-robulack · colerobulack.github.io</p>
+    <p class="cv-print-date">Updated December 2026</p>
    </div>
 
    <div class="col-main">
@@ -109,7 +111,7 @@
     <div class="cv-item">
       <div class="cv-head"><h3>Bachelor of Applied Science, Electrical Engineering</h3><span class="when">Expected May 2027</span></div>
       <div class="where">University of British Columbia, Okanagan campus · Kelowna, BC</div>
-      <p>Coursework includes Deep Learning for Engineers (CMPE 401) and Applied Machine Learning for Engineers (ENGR 418). Electives in deep learning, applied machine learning, network and cloud security, and embedded systems.</p>
+      <p>Coursework includes Deep Learning for Engineers (CMPE 401), Applied Machine Learning for Engineers (ENGR 418) and Network Security and Encryption (CMPE 410). Electives in deep learning, applied machine learning, network and cloud security, and embedded systems.</p>
     </div>
     <div class="cv-item">
       <div class="cv-head"><h3>CORe, Credential of Readiness</h3><span class="when">Sep 2025</span></div>
@@ -119,33 +121,43 @@
 
     <h2>Research</h2>
     <div class="cv-item">
-      <div class="cv-head"><h3>Research Collaborator, Indigenous Data Governance</h3><span class="when">2026 – present</span></div>
-      <div class="where">Indigenous-led community partner · federal research agency</div>
+      <div class="cv-head"><h3>Attestable Jurisdiction</h3><span class="when">Fall 2026</span></div>
+      <div class="where">CMPE 401 course paper, UBC Okanagan · sole author</div>
       <ul>
-        <li>Leading the design of an OCAP®-aligned data governance layer so AI tools can use a community’s data while ownership and control stay with the community.</li>
+        <li><i>Attestable Jurisdiction: Distance Bounding Proves Where a Key Is, Not Which Machine Holds It.</i> A simulated prototype (real cryptography; simulated chip, network and clock) in which a data owner’s own checkpoints time signed replies against speed-of-light limits and release keys only while the checks pass, tested against 19 modelled attacks.</li>
+        <li>Shows that location can be bounded only where the owner runs a checkpoint closer to the facility than the border is, and that an operator who extracts the chip’s device key and runs a copy inside the country passes every timing check, leaving hardware custody as the open problem. The starting point for my proposed master’s research.</li>
       </ul>
     </div>
     <div class="cv-item">
-      <div class="cv-head"><h3>Research Collaborator, AI-Ethics Platform</h3><span class="when">Present</span></div>
-      <div class="where">Canadian university</div>
+      <div class="cv-head"><h3>Advisor, Indigenous Data Governance in AI-Ethics Education</h3><span class="when">Apr 2026 – present</span></div>
       <ul>
-        <li>Integrating Indigenous data governance frameworks (OCAP®, CARE, and Métis and Inuit governance) into a university AI-ethics platform.</li>
+        <li>Advising on bringing Indigenous data governance frameworks (OCAP®, CARE, and Métis and Inuit governance) into an AI-ethics teaching platform.</li>
       </ul>
     </div>
     <div class="cv-item">
-      <div class="cv-head"><h3>Machine Learning for Cross-Tenant Leakage on Shared Hardware</h3><span class="when">Sep – Dec 2026</span></div>
-      <div class="where">Course research, UBC Okanagan</div>
-      <ul>
-        <li>CMPE 401: independently investigating cross-tenant information leakage on shared server hardware with deep-learning methods.</li>
-        <li>ENGR 418: team project applying classical machine-learning methods to the same problem.</li>
-      </ul>
-    </div>
-    <div class="cv-item">
-      <div class="cv-head"><h3>Capstone: Seeing Airflow Before It’s Built</h3><span class="when">Sep 2026 – Apr 2027</span></div>
+      <div class="cv-head"><h3>Capstone: Improving Access to CFD for HVAC Design and Optimization</h3><span class="when">Sep 2026 – Apr 2027</span></div>
       <div class="where">ENGR 499, UBC Okanagan × DIALOG · Team S11</div>
       <ul>
-        <li>Low-cost airflow simulation for HVAC design: OpenFOAM presets, a scaled physical test rig and a handbook, all validated against the IEA Annex 20 benchmark.</li>
+        <li>Low-cost airflow simulation for HVAC design: OpenFOAM presets, a scaled physical test rig and a handbook, with the presets and rig to be validated against the IEA Annex 20 benchmark.</li>
         <li>Co-developed the OpenFOAM presets concept; wrote the risk assessment and ethics section of the Design Brief; led external communication for Milestone Meeting 2.</li>
+      </ul>
+    </div>
+
+    <h2>Projects</h2>
+    <div class="cv-item">
+      <div class="cv-head"><h3>Latte Coach</h3><span class="when">Nov – Dec 2026</span></div>
+      <div class="where">ENGR 418 team project with Ezra Krause, UBC Okanagan</div>
+      <ul>
+        <li>Judges latte-art pours from one phone photo and suggests whether to work on the milk or the pour. 55 photos of 35 of our own cups, each scored blind by both of us.</li>
+        <li>Ridge regression on frozen DINOv2 embeddings: ROC AUC 0.72 (95% CI 0.56–0.84), cross-validation grouped by cup, reported as an optimistic estimate. Of ten handcrafted milk-outline measurements, those that tracked our scores drive milk-or-pour hints, shown only when the outline is traced cleanly.</li>
+      </ul>
+    </div>
+    <div class="cv-item">
+      <div class="cv-head"><h3>CVE-2025-38001 Case Study</h3><span class="when">Nov – Dec 2026</span></div>
+      <div class="where">CMPE 410 Network Security and Encryption · solo term project</div>
+      <ul>
+        <li>Root cause, threat model, patch history and mitigations for a use-after-free in the Linux kernel’s HFSC packet scheduler.</li>
+        <li>In an isolated VM on a vulnerable Debian 12 kernel, a public proof-of-concept run as an unprivileged user corrupted kernel heap memory and crashed the kernel in all three runs; privilege escalation did not reproduce.</li>
       </ul>
     </div>
 
@@ -154,11 +166,12 @@
       <div class="cv-head"><h3>Founder &amp; CEO, Fireweed AI</h3><span class="when">Nov 2025 – present</span></div>
       <div class="where">Whitehorse, YT</div>
       <ul>
-        <li>Founded an Indigenous-led company building sovereign AI infrastructure and productivity tools for First Nations governments and Canadian public institutions, under the OCAP® principles.</li>
-        <li>Lead strategy, fundraising and financial planning, including grant applications and partnerships; secured significant funding.</li>
+        <li>Founded an Indigenous-led, Canadian-hosted AI and productivity company for First Nations governments and Canadian public institutions, with data governance aligned with the OCAP® principles.</li>
+        <li>Products: Farley, an AI assistant (chat.fireweedai.ca), and Works, a Canadian alternative to Microsoft 365 (officenord.ca/app; opening to the public in 2027).</li>
+        <li>Fireweed’s first product was an AI assistant for the Gwich’in language; extended its evaluation with English ↔ Teetł’it Gwich’in word and phrase pairs, a Gwich’in spelling check and adversarial prompts.</li>
+        <li>Lead strategy and financial planning, including grant applications and partnerships; secured territorial economic-development funding.</li>
         <li>Direct technical work and product development with a team of 5+ across AI/ML, data governance and deployment.</li>
-        <li>Secured an institutional client and research partnerships with UBC, York University and Western University.</li>
-        <li>Founded Fireweed Works, a Canadian alternative to Microsoft 365.</li>
+        <li>Research partnerships with UBC, York University and Western University, including two Mitacs-funded projects with UBC Okanagan and York.</li>
       </ul>
     </div>
     <div class="cv-item">
@@ -183,33 +196,53 @@
     <div class="cv-item">
       <div class="cv-head"><h3>VP Finance, UBC Okanagan Marine Robotics</h3><span class="when">Sep 2024 – present</span></div>
       <ul>
-        <li>Grew the operating budget from about $15K to about $100K; the team placed 2nd in Canada and 11th internationally.</li>
+        <li>Grew the operating budget to about $100K; the team placed 2nd in Canada and 11th internationally at RoboSub 2025.</li>
       </ul>
     </div>
     <div class="cv-item">
-      <div class="cv-head"><h3>WWF Arctic Youth Dialogue</h3><span class="when">2026</span></div>
+      <div class="cv-head"><h3>Arctic Youth Dialogue 2026</h3><span class="when">Aug 28 – Sep 2, 2026</span></div>
       <div class="where">Brussels, Belgium</div>
       <ul>
-        <li>Brought a northern Indigenous perspective to EU Arctic youth policy discussions.</li>
+        <li>One of 33 cohort members who co-created the policy recommendations <i>Security Dimensions in the Arctic</i>; quoted under Cultural Sovereignty and Security.</li>
+        <li>Panelist at the EU Arctic Forum: “What does security mean? A dialogue across Arctic security dimensions” (September 1).</li>
       </ul>
     </div>
     <div class="cv-item">
-      <div class="cv-head"><h3>Peer Mentor, UBC Engineering</h3></div>
+      <div class="cv-head"><h3>Engineering Ambassador, UBC Okanagan</h3><span class="when">2024 – 2025</span></div>
+      <ul>
+        <li>Represented UBC Engineering at outreach events, advised prospective students and mentored new students.</li>
+      </ul>
     </div>
-
    </div>
 
    <div class="col-side">
+    <h2>Publications &amp; media</h2>
+    <ul class="cv-list">
+      <li>Interview: “A new generation brings hope to the Arctic,” <i>The Circle</i> 4.2026, WWF Global Arctic Programme, December 2026.</li>
+      <li><i>Security Dimensions in the Arctic</i>: policy recommendations co-created by the Arctic Youth Dialogue 2026 cohort, 2026.</li>
+    </ul>
+
+    <h2>Talks</h2>
+    <ul class="cv-list">
+      <li>Panelist, NACO Moonshots community call (online), December 17, 2026.</li>
+      <li>Panelist, “What does security mean? A dialogue across Arctic security dimensions,” EU Arctic Forum, Brussels, September 1, 2026.</li>
+      <li>Panelist, “Land is Livelihood: Climate, Stewardship &amp; Sustainable Business,” EntrepreNorth Empowering Innovation Spirit Conference, Whitehorse, August 2026.</li>
+      <li>Moonshots Stage, NACO Summit 2026, National Arts Centre, Ottawa, May 2026.</li>
+    </ul>
+
     <h2>Programs</h2>
     <ul class="cv-list">
+      <li>Arctic Frontiers Student Forum, Tromsø, Norway (Jan 31 – Feb 6, 2027)</li>
       <li>Indigenous Research Mentorship Program, UBC Okanagan (Jan – Apr 2027)</li>
+      <li>Mila Ventures Venture Sprint (Oct – Dec 2026)</li>
+      <li>Canada’s Top Moonshot Ventures™ 2026, National Angel Capital Organization</li>
+      <li>Indigenous Pathfinders in AI, Mila (2026)</li>
       <li>Vector Institute FastLane (2026)</li>
-      <li>Mila Ventures Venture Sprint (2026)</li>
     </ul>
 
     <h2>Awards</h2>
     <ul class="cv-list">
-      <li>Archibald (Archie) Bruce Scholarship Fund, Yukon Foundation (2026)</li>
+      <li>Archibald (Archie) Bruce Scholarship Fund, Yukon Foundation (2025, 2026)</li>
       <li>Future Generations Foundation Scholarship (2026)</li>
       <li>Harry Johannes Memorial Fund, Yukon Foundation (2026)</li>
       <li>Timothy Bierlmeier Scholarship, Yukon Foundation (2026)</li>
@@ -223,9 +256,9 @@
 
     <h2>Skills</h2>
     <div class="cv-item">
-      <p><b>Technical:</b> Python, Java; deep learning; applied machine learning; AI infrastructure and GPU inference; network and cloud security; embedded systems; OpenFOAM CFD workflows.</p>
+      <p><b>Technical:</b> Python, Java; deep learning; applied machine learning; AI infrastructure and GPU inference; network and cloud security; embedded systems; CFD for HVAC design (capstone).</p>
       <p><b>Leadership:</b> founding and running a company; budgeting and fundraising; client communication; vendor negotiation; peer mentoring; international policy engagement.</p>
-      <p><b>Interests:</b> basketball, running, hiking, cooking, language learning.</p>
+      <p><b>Interests:</b> basketball, cycling, running, lifting, hiking, coffee, design, travel, cooking, language learning.</p>
     </div>
    </div>
 
@@ -237,6 +270,6 @@
     <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
   </main>
 </div>
-<script src="../assets/site.js?v=20261218f"></script>
+<script src="../assets/site.js?v=20261219b"></script>
 </body>
 </html>

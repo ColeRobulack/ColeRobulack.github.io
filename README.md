@@ -5,7 +5,8 @@ Personal site. Plain HTML, CSS and a little JavaScript: no build step.
 ```
 index.html              Home: bio, research interests, news, highlights
 experience/index.html   Experience & Service, skills
-cv/index.html           CV; its "Save as PDF" button prints the page with a clean print layout
+cv/index.html           CV; "Download PDF" serves cv/Cole-Robulack-CV.pdf, "Print this page" prints it
+cv/Cole-Robulack-CV.pdf Static CV for reviewers (regenerate after every CV change, see below)
 assets/style.css        All styles (light, dark and seasonal colours are the variables at the top)
 assets/site.js          Dark mode, copy-email button, daylight panel, CV printing
 assets/favicon.svg
@@ -39,3 +40,15 @@ then open http://127.0.0.1:8095.
 3. In the repository's Settings → Pages, set the source to "Deploy from a branch", `main`, `/ (root)`.
 
 The site is then served at https://colerobulack.github.io.
+
+## Regenerate the CV PDF
+
+After any change to `cv/index.html`, with the local preview running on port 8095:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+  --force-prefers-reduced-motion --user-data-dir="$(mktemp -d)" \
+  --print-to-pdf="$PWD/cv/Cole-Robulack-CV.pdf" http://127.0.0.1:8095/cv/
+```
+
+Check the PDF, then commit it with the page change.

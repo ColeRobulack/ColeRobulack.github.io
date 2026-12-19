@@ -9,7 +9,7 @@
   <meta property="og:description" content="I build technology that communities can own.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261218f">
+  <link rel="stylesheet" href="assets/style.css?v=20261219b">
   <script>
     (function () {
       var d = document.documentElement, t, s;
@@ -98,7 +98,7 @@
 
    <div class="col-main">
     <div class="banner">
-      <svg viewBox="0 0 760 240" role="img" aria-label="Illustration: Okanagan hills and lake giving way to Yukon mountains under the northern lights, with fireweed in the foreground">
+      <svg viewBox="0 0 760 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: Okanagan hills and lake giving way to Yukon mountains under the northern lights, with fireweed in the foreground">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" style="stop-color: var(--sky-top)"/>
@@ -232,7 +232,7 @@
 
       <p>I’m a final-year Electrical Engineering student in the <a href="https://engineering.ok.ubc.ca/">School of Engineering</a> at the <a href="https://ok.ubc.ca/">University of British Columbia, Okanagan campus</a>, and a citizen of the Vuntut Gwitchin First Nation. I split my time between Kelowna and Whitehorse, and living between the Okanagan and the Yukon shapes the question behind most of my work: who owns the technology a community depends on, and who controls its data?</p>
 
-      <p>In November 2025 I founded <a href="https://fireweedai.ca">Fireweed AI</a>, a sovereign AI infrastructure and productivity company serving First Nations governments and Canadian public institutions under the <a href="https://fnigc.ca/">OCAP®</a> principles of Indigenous data governance. I also founded Fireweed Works, a Canadian alternative to Microsoft 365.</p>
+      <p>In November 2025 I founded <a href="https://fireweedai.ca">Fireweed AI</a>, an Indigenous-led, Canadian-hosted AI and productivity company serving First Nations governments and Canadian public institutions, with data governance aligned with the <a href="https://fnigc.ca/">OCAP®</a> principles. Fireweed’s first product was an AI assistant for the Gwich’in language. Today we offer <a href="https://chat.fireweedai.ca">Farley</a>, an assistant that stays off until you turn it on, and are building <a href="https://officenord.ca/app">Works</a>, a Canadian alternative to Microsoft 365 opening to the public in 2027.</p>
 
       <p>My electives focus on deep learning, applied machine learning, network and cloud security, and embedded systems. Next, I want to study how AI agents, and the systems they are built on, can work over sovereign data under governance that can actually be enforced.</p>
     </section>
@@ -241,19 +241,19 @@
     <p class="lede">Three questions I keep running into while building Fireweed, and the ones I want to work on in a research master’s.</p>
     <ol class="research">
       <li>
+        <h3>Attestable jurisdiction</h3>
+        <p class="q">Can a data owner check for themselves which country a confidential AI workload is running in, even when the operator is compelled to hide it?</p>
+        <p class="so-far"><b>So far</b> My CMPE 401 paper, <i>Attestable Jurisdiction: Distance Bounding Proves Where a Key Is, Not Which Machine Holds It</i> (December 2026). In a simulated prototype, the owner’s own checkpoints time signed replies against speed-of-light limits and keep releasing keys only while the checks pass. Across 19 modelled attacks, location can be bounded only where the owner runs a checkpoint closer to the facility than the border is, and an operator who extracts the chip’s device key and runs a copy inside the country passes every timing check, which leaves hardware custody as the open problem. This is the direction of the master’s research I’m proposing.</p>
+      </li>
+      <li>
         <h3>Data governance that software can enforce</h3>
         <p class="q">How can AI tools use a community’s data while ownership and control stay with the community, enforced by the system rather than promised in a policy?</p>
-        <p class="so-far"><b>So far</b> Research collaborator with an Indigenous-led community partner and a federal research agency, leading the design of an OCAP®-aligned data governance layer for AI tools. I’m also helping integrate Indigenous data governance frameworks (OCAP®, CARE, and Métis and Inuit governance) into a university AI-ethics platform.</p>
+        <p class="so-far"><b>So far</b> At Fireweed, building tools that keep a community’s data under its own control, following OCAP®. I also advise on bringing Indigenous data governance frameworks (OCAP®, CARE, and Métis and Inuit governance) into an AI-ethics teaching platform.</p>
       </li>
       <li>
         <h3>Agents over private data</h3>
         <p class="q">When an AI agent can read an organisation’s mail, files and chat, how do you limit what it sees, show what it saw, and take that access back?</p>
-        <p class="so-far"><b>So far</b> Building the connection that lets Fireweed AI’s assistant work with a Fireweed Works account, and the controls that switch that access on and off.</p>
-      </li>
-      <li>
-        <h3>Isolation on shared hardware</h3>
-        <p class="q">On shared servers and GPUs, what can one tenant learn about another, and what does that mean for hosting a community’s data and models?</p>
-        <p class="so-far"><b>So far</b> Studying cross-tenant information leakage on shared server hardware this fall, with deep learning in CMPE 401 and classical machine learning in ENGR 418.</p>
+        <p class="so-far"><b>So far</b> Building the connection that lets Fireweed AI’s assistant work with a Works account, and the controls that switch that access on and off.</p>
       </li>
     </ol>
     <p class="research-note">My capstone asks a related question in another field: how do engineers come to trust a simulation they can’t check by hand?</p>
@@ -267,28 +267,60 @@
     <h2>News</h2>
     <ul class="news">
       <li>
+        <time datetime="2026-12-18">2026-12-18</time>
+        <p>Interviewed for <i>The Circle</i>, WWF Global Arctic Programme’s magazine: <a href="https://www.arcticwwf.org/the-circle/stories/a-new-generation-brings-hope-to-the-arctic/">“A new generation brings hope to the Arctic.”</a></p>
+      </li>
+      <li>
+        <time datetime="2026-12-17">2026-12-17</time>
+        <p>Spoke on NACO’s Moonshots community call, as a 2026 founder, to organizations nominating ventures for the 2027 program.</p>
+      </li>
+      <li>
         <time datetime="2026-12">2026-12</time>
         <p>Finished Term 1 of my ENGR 499 capstone with <a href="https://dialogdesign.ca/">DIALOG</a>: scope and design specifications are done, and Team S11 is now in concept design.</p>
       </li>
       <li>
         <time datetime="2026-10-27">2026-10-27</time>
-        <p>DIALOG merged our three competing capstone concepts into one scope. The OpenFOAM wrapper that David and I proposed became the simulation-presets deliverable.</p>
+        <p>After DIALOG’s feedback at our first milestone meeting, our team merged its three competing capstone concepts into one scope. The OpenFOAM wrapper that David and I proposed became the simulation-presets deliverable.</p>
       </li>
       <li>
-        <time datetime="2026">2026</time>
-        <p>Took part in the WWF Arctic Youth Dialogue in Brussels, bringing a northern Indigenous perspective to EU Arctic youth policy discussions.</p>
+        <time datetime="2026-09">2026-09</time>
+        <p>Spoke on a panel at the EU Arctic Forum in Brussels and, with the Arctic Youth Dialogue 2026 cohort, co-created the policy recommendations <a href="https://admin.arcticwwf.org/app/uploads/2026/08/2026-AYD-Policy-Recommendations.pdf"><i>Security Dimensions in the Arctic</i></a>.</p>
+      </li>
+      <li>
+        <time datetime="2026-05">2026-05</time>
+        <p>Fireweed AI was named one of <a href="https://www.bnnbloomberg.ca/press-releases/2026/05/12/canadas-top-moonshot-ventures-of-2026-announced-at-naco-summit/">Canada’s Top Moonshot Ventures™ of 2026</a>, and I presented on the Moonshots Stage at NACO Summit in Ottawa.</p>
       </li>
       <li>
         <time datetime="2025-11">2025-11</time>
-        <p>Founded <a href="https://fireweedai.ca">Fireweed AI</a>, sovereign AI infrastructure for First Nations governments and Canadian public institutions.</p>
+        <p>Founded <a href="https://fireweedai.ca">Fireweed AI</a>, Canadian-hosted AI and productivity tools for First Nations governments and Canadian public institutions.</p>
+      </li>
+    </ul>
+
+    <h2>Writing &amp; media</h2>
+    <ul class="entries">
+      <li>
+        <span class="title"><a href="https://www.arcticwwf.org/the-circle/stories/a-new-generation-brings-hope-to-the-arctic/">A new generation brings hope to the Arctic</a></span>
+        <span class="org">Interview, <i>The Circle</i> 4.2026, WWF Global Arctic Programme</span>
+        <span class="when">Dec 2026</span>
+      </li>
+      <li>
+        <span class="title"><a href="https://admin.arcticwwf.org/app/uploads/2026/08/2026-AYD-Policy-Recommendations.pdf">Security Dimensions in the Arctic</a></span>
+        <span class="org">Policy recommendations co-created by the Arctic Youth Dialogue 2026 cohort; quoted on p. 4</span>
+        <span class="when">2026</span>
       </li>
     </ul>
 
     <h2>Highlights</h2>
     <ul class="entries">
       <li>
-        <span class="title">2nd in Canada, 11th internationally</span>
-        <span class="org">UBC Okanagan Marine Robotics (OKMR), as VP Finance</span>
+        <span class="title">Canada’s Top Moonshot Ventures™ of 2026</span>
+        <span class="org">Fireweed AI · National Angel Capital Organization</span>
+        <span class="when">2026</span>
+      </li>
+      <li>
+        <span class="title">Panelist, EU Arctic Forum</span>
+        <span class="org">Arctic Youth Dialogue 2026 cohort, Brussels</span>
+        <span class="when">2026</span>
       </li>
       <li>
         <span class="title">ENGR 499 Capstone, Team S11</span>
@@ -296,13 +328,8 @@
         <span class="when">2026–2027</span>
       </li>
       <li>
-        <span class="title">WWF Arctic Youth Dialogue</span>
-        <span class="org">Brussels, Belgium</span>
-        <span class="when">2026</span>
-      </li>
-      <li>
-        <span class="title">Founder, Fireweed AI</span>
-        <span class="org">Sovereign AI infrastructure under OCAP® principles</span>
+        <span class="title">2nd in Canada, 11th internationally</span>
+        <span class="org">RoboSub 2025 · UBC Okanagan Marine Robotics, as VP Finance</span>
         <span class="when">2025</span>
       </li>
     </ul>
@@ -311,6 +338,6 @@
     <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
   </main>
 </div>
-<script src="assets/site.js?v=20261218f"></script>
+<script src="assets/site.js?v=20261219b"></script>
 </body>
 </html>
