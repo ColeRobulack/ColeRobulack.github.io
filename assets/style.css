@@ -372,6 +372,23 @@ main {
 .banner .fx-note { fill: var(--accent); }
 .banner .fx-heart { fill: #ec4899; }
 .banner #bear { cursor: pointer; }
+.banner-toggle {
+  position: absolute;
+  top: 0.625rem;
+  right: 9%;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.75;
+}
+.banner-toggle:hover, .banner-toggle:focus-visible { opacity: 1; }
+.banner-toggle svg { width: 0.875rem; height: 0.875rem; }
 
 /* ---------- main content ---------- */
 
