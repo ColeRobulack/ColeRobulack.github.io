@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cole Robulack — Electrical Engineering, UBC Okanagan</title>
+  <meta name="description" content="Cole Robulack: final-year Electrical Engineering student at UBC Okanagan, citizen of the Vuntut Gwitchin First Nation, and founder of Fireweed AI.">
+  <meta property="og:title" content="Cole Robulack">
+  <meta property="og:description" content="I build technology that communities can own.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=20261218b">
+  <script>
+    (function () {
+      var d = document.documentElement, t, s;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+      try { s = new URLSearchParams(location.search).get("season"); } catch (e) {}
+      if (!/^(spring|summer|fall|winter)$/.test(s || "")) {
+        var m = new Date().getMonth();
+        s = m >= 3 && m <= 4 ? "spring" : m >= 5 && m <= 7 ? "summer" : m >= 8 && m <= 9 ? "fall" : "winter";
+      }
+      d.dataset.season = s;
+    })();
+  </script>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <a class="name" href="./">Cole Robulack</a>
+    <div class="role">Electrical Engineering, UBC Okanagan<br>Founder, Fireweed AI</div>
+
+    <ul class="contact">
+      <li>
+        <button class="copy-email" type="button" data-user="cole" data-domain="fireweedai.ca" aria-label="Copy email address">
+          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>cole <span class="at">[at]</span> fireweedai.ca</span>
+          <span class="toast" aria-live="polite"></span>
+        </button>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        BASc, Class of 2027
+      </li>
+      <li class="quiet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Kelowna, BC ⇄ Whitehorse, YT
+      </li>
+    </ul>
+
+    <div class="socials">
+      <a href="https://github.com/ColeRobulack" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/cole-robulack" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a href="https://fireweedai.ca" aria-label="Fireweed AI" title="Fireweed AI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+    </div>
+
+    <div class="daylight">
+      <div class="dl-head"><span>Daylight today</span><span data-season-label></span></div>
+      <div class="dl-row" data-lat="60.7212" data-place="Whitehorse">
+        <span>Whitehorse</span><span class="dl-bar" aria-hidden="true"><span></span></span><span class="dl-val">–</span>
+      </div>
+      <div class="dl-row" data-lat="49.8880" data-place="Kelowna">
+        <span>Kelowna</span><span class="dl-bar" aria-hidden="true"><span></span></span><span class="dl-val">–</span>
+      </div>
+    </div>
+
+    <hr>
+
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page"><span class="num">01</span>Home</a>
+      <a href="experience/"><span class="num">02</span>Experience &amp; Service</a>
+      <a href="cv/"><span class="num">03</span>CV</a>
+    </nav>
+
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </aside>
+
+  <main id="main" class="has-side">
+
+   <div class="col-main">
+    <div class="banner">
+      <svg viewBox="0 0 760 240" role="img" aria-label="Illustration: Okanagan hills and lake giving way to Yukon mountains under the northern lights, with fireweed in the foreground">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color: var(--sky-top)"/>
+            <stop offset="1" style="stop-color: var(--sky-bottom)"/>
+          </linearGradient>
+          <filter id="soft" x="-10%" y="-60%" width="120%" height="220%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <!-- one fireweed stalk; season colours come from CSS variables -->
+          <symbol id="fireweed" viewBox="0 0 40 120">
+            <path d="M20 120 C 19 92, 21 62, 20 12" fill="none" style="stroke: var(--fw-stem)" stroke-width="2"/>
+            <g style="fill: var(--fw-leaf); opacity: var(--fw-leaf-op)">
+              <path d="M20 104 C 10 98, 6 90, 4 84 C 12 88, 18 96, 20 104Z"/>
+              <path d="M20 96 C 30 90, 34 82, 36 76 C 28 80, 22 88, 20 96Z"/>
+              <path d="M20 86 C 12 82, 9 76, 8 71 C 14 74, 19 80, 20 86Z"/>
+            </g>
+            <g fill="none" stroke-width="1.4" stroke-linecap="round" style="stroke: var(--fw-pod); opacity: var(--fw-pod-op)">
+              <path d="M20 70 L11 58 M20 64 L29 52 M20 58 L12 46 M20 52 L28 40 M20 46 L13 35 M20 40 L27 29 M20 34 L16 24 M20 28 L24 19"/>
+            </g>
+            <g style="fill: var(--fw-fluff); opacity: var(--fw-fluff-op)">
+              <circle cx="11" cy="58" r="2.2"/><circle cx="8.5" cy="55" r="1.5"/>
+              <circle cx="29" cy="52" r="2.2"/><circle cx="31.5" cy="49" r="1.5"/>
+              <circle cx="12" cy="46" r="2"/><circle cx="9.5" cy="43.5" r="1.4"/>
+              <circle cx="28" cy="40" r="2"/><circle cx="30.5" cy="37.5" r="1.4"/>
+              <circle cx="13" cy="35" r="1.8"/><circle cx="27" cy="29" r="1.8"/>
+              <circle cx="16" cy="24" r="1.6"/><circle cx="24" cy="19" r="1.5"/><circle cx="20" cy="13" r="1.3"/>
+            </g>
+            <g style="fill: var(--bloom); opacity: var(--fw-bloom-op)">
+              <circle cx="13" cy="66" r="4.6"/><circle cx="27" cy="62" r="4.6"/>
+              <circle cx="14" cy="55" r="4.4"/><circle cx="26" cy="51" r="4.4"/>
+              <circle cx="15" cy="44" r="4"/><circle cx="25" cy="40" r="4"/>
+              <circle cx="20" cy="58" r="3.4"/><circle cx="20" cy="47" r="3.1"/>
+            </g>
+            <g style="fill: var(--fw-bud); opacity: var(--fw-bud-op)">
+              <circle cx="17" cy="33" r="2.8"/><circle cx="23" cy="29" r="2.6"/>
+              <circle cx="19" cy="23" r="2.2"/><circle cx="21" cy="17" r="1.8"/><circle cx="20" cy="12" r="1.4"/>
+            </g>
+          </symbol>
+        </defs>
+
+        <rect width="760" height="240" fill="url(#sky)"/>
+
+        <g fill="#ffffff" style="opacity: var(--star-op)">
+          <circle cx="62" cy="24" r="1.1"/><circle cx="140" cy="52" r="0.8"/><circle cx="214" cy="18" r="1.2"/>
+          <circle cx="288" cy="44" r="0.8"/><circle cx="352" cy="14" r="1"/><circle cx="418" cy="36" r="0.9"/>
+          <circle cx="496" cy="16" r="1.2"/><circle cx="548" cy="58" r="0.8"/><circle cx="612" cy="26" r="1"/>
+          <circle cx="680" cy="46" r="0.9"/><circle cx="726" cy="16" r="1.1"/><circle cx="96" cy="88" r="0.7"/>
+          <circle cx="330" cy="98" r="0.7"/><circle cx="642" cy="86" r="0.7"/>
+        </g>
+
+        <g filter="url(#soft)" fill="none" stroke-linecap="round" style="opacity: var(--aurora-op)">
+          <path d="M-20 64 C 110 26, 230 96, 370 58 S 620 18, 780 62" style="stroke: var(--aurora-a)" stroke-width="16"/>
+          <path d="M-20 94 C 140 62, 260 122, 410 88 S 640 54, 780 98" style="stroke: var(--aurora-b)" stroke-width="11"/>
+          <path d="M120 40 C 260 10, 380 70, 520 34 S 700 20, 780 36" style="stroke: var(--aurora-a)" stroke-width="7"/>
+        </g>
+
+        <!-- Yukon peaks -->
+        <path d="M250 196 L330 132 L372 158 L452 84 L512 140 L560 108 L620 154 L676 112 L760 168 L760 240 L250 240Z" style="fill: var(--far)"/>
+        <g style="fill: var(--snow)">
+          <path d="M452 84 L436 98.8 L442 96 L447 101 L455 95 L460 98 L466 97Z"/>
+          <path d="M330 132 L320 140 L325 139 L330 143 L335 139 L339 137.6Z"/>
+          <path d="M560 108 L548 116 L553 115 L557 119 L563 114 L570 115.7Z"/>
+          <path d="M676 112 L664 121 L669 119 L673 123 L679 118 L688 120Z"/>
+        </g>
+        <g class="s-winter" style="fill: var(--snow)">
+          <path d="M330 132 L307.5 150 L315 146 L321 151 L328 147 L336 152 L344 147 L351 151 L359.1 150Z"/>
+          <path d="M452 84 L413.1 120 L421 114 L429 121 L438 115 L446 122 L455 116 L464 123 L472 116 L481 121 L490.6 120Z"/>
+          <path d="M560 108 L530 128 L537 123 L544 129 L552 124 L560 130 L568 124 L576 129 L586.1 128Z"/>
+          <path d="M676 112 L646.7 134 L654 129 L661 135 L669 130 L677 136 L685 130 L694 135 L701 130 L709 134Z"/>
+        </g>
+
+        <!-- Okanagan hills, lake, shore -->
+        <path d="M0 168 C 70 138, 150 146, 220 160 S 350 190, 430 180 S 600 170, 760 192 L760 240 L0 240Z" style="fill: var(--hill)"/>
+        <path class="s-spring" d="M0 168 C 70 138, 150 146, 220 160 S 350 190, 430 180 S 600 170, 760 192 L760 240 L0 240Z" style="fill: var(--spring-green)" opacity="0.6"/>
+        <path class="s-fall" d="M0 168 C 70 138, 150 146, 220 160 S 350 190, 430 180 S 600 170, 760 192 L760 240 L0 240Z" style="fill: var(--fall-gold)" opacity="0.45"/>
+        <path class="s-winter" d="M0 168 C 70 138, 150 146, 220 160 S 350 190, 430 180 S 600 170, 760 192 L760 240 L0 240Z" style="fill: var(--snow-hill)" opacity="0.92"/>
+        <path d="M0 198 C 200 191, 470 193, 760 200 L760 216 L0 216Z" style="fill: var(--lake)"/>
+        <path class="s-winter" d="M0 198 C 200 191, 470 193, 760 200 L760 216 L0 216Z" style="fill: var(--ice)"/>
+        <g class="ripples" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round">
+          <path d="M180 204h40M300 207h28M470 203h36M560 209h22"/>
+        </g>
+        <path d="M0 212 C 160 205, 300 216, 460 209 S 680 207, 760 213 L760 240 L0 240Z" style="fill: var(--ground)"/>
+        <path class="s-winter" d="M0 212 C 160 205, 300 216, 460 209 S 680 207, 760 213 L760 240 L0 240Z" style="fill: var(--snow-ground)"/>
+
+        <!-- fireweed -->
+        <use href="#fireweed" x="34" y="120" width="36" height="108"/>
+        <use href="#fireweed" x="66" y="102" width="42" height="126"/>
+        <use href="#fireweed" x="102" y="132" width="30" height="94"/>
+        <use href="#fireweed" x="642" y="118" width="38" height="114"/>
+        <use href="#fireweed" x="676" y="98" width="42" height="130"/>
+        <use href="#fireweed" x="710" y="134" width="30" height="92"/>
+
+        <!-- winter: falling snow -->
+        <g class="s-winter">
+          <circle class="flake" cx="24" cy="40" r="1.4" style="--y: 40px; animation-duration: 11s; animation-delay: -2s"/>
+          <circle class="flake" cx="70" cy="150" r="1" style="--y: 150px; animation-duration: 14s; animation-delay: -9s"/>
+          <circle class="flake" cx="118" cy="90" r="1.7" style="--y: 90px; animation-duration: 10s; animation-delay: -5s"/>
+          <circle class="flake" cx="160" cy="20" r="1.1" style="--y: 20px; animation-duration: 13s; animation-delay: -11s"/>
+          <circle class="flake" cx="205" cy="128" r="1.5" style="--y: 128px; animation-duration: 12s; animation-delay: -1s"/>
+          <circle class="flake" cx="250" cy="66" r="0.9" style="--y: 66px; animation-duration: 15s; animation-delay: -7s"/>
+          <circle class="flake" cx="292" cy="176" r="1.6" style="--y: 176px; animation-duration: 11s; animation-delay: -10s"/>
+          <circle class="flake" cx="338" cy="34" r="1.2" style="--y: 34px; animation-duration: 13s; animation-delay: -4s"/>
+          <circle class="flake" cx="380" cy="110" r="1.8" style="--y: 110px; animation-duration: 10s; animation-delay: -8s"/>
+          <circle class="flake" cx="425" cy="58" r="1" style="--y: 58px; animation-duration: 14s; animation-delay: -2s"/>
+          <circle class="flake" cx="468" cy="160" r="1.5" style="--y: 160px; animation-duration: 12s; animation-delay: -12s"/>
+          <circle class="flake" cx="510" cy="24" r="1.2" style="--y: 24px; animation-duration: 15s; animation-delay: -6s"/>
+          <circle class="flake" cx="552" cy="96" r="1.7" style="--y: 96px; animation-duration: 11s; animation-delay: -3s"/>
+          <circle class="flake" cx="596" cy="140" r="1" style="--y: 140px; animation-duration: 13s; animation-delay: -9s"/>
+          <circle class="flake" cx="640" cy="50" r="1.4" style="--y: 50px; animation-duration: 10s; animation-delay: -1s"/>
+          <circle class="flake" cx="684" cy="186" r="1.1" style="--y: 186px; animation-duration: 14s; animation-delay: -11s"/>
+          <circle class="flake" cx="728" cy="80" r="1.6" style="--y: 80px; animation-duration: 12s; animation-delay: -5s"/>
+          <circle class="flake" cx="46" cy="104" r="1" style="--y: 104px; animation-duration: 16s; animation-delay: -13s"/>
+          <circle class="flake" cx="190" cy="196" r="1.3" style="--y: 196px; animation-duration: 15s; animation-delay: -3s"/>
+          <circle class="flake" cx="318" cy="84" r="1" style="--y: 84px; animation-duration: 16s; animation-delay: -14s"/>
+          <circle class="flake" cx="446" cy="132" r="1.3" style="--y: 132px; animation-duration: 15s; animation-delay: -8s"/>
+          <circle class="flake" cx="574" cy="200" r="0.9" style="--y: 200px; animation-duration: 16s; animation-delay: -4s"/>
+          <circle class="flake" cx="706" cy="30" r="1.2" style="--y: 30px; animation-duration: 15s; animation-delay: -10s"/>
+          <circle class="flake" cx="140" cy="170" r="1.5" style="--y: 170px; animation-duration: 12s; animation-delay: -7s"/>
+        </g>
+
+        <text x="380" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="4" style="fill: var(--scene-label)">OKANAGAN ⇄ YUKON</text>
+      </svg>
+    </div>
+
+    <section class="bio" aria-label="About">
+      <p class="eyebrow">I build technology that communities can own.</p>
+      <div class="photo">
+        <span aria-hidden="true">CR</span>
+        <img src="assets/cole.jpg" alt="Cole Robulack" onerror="this.remove()">
+      </div>
+
+      <p>I’m a final-year Electrical Engineering student in the <a href="https://engineering.ok.ubc.ca/">School of Engineering</a> at the <a href="https://ok.ubc.ca/">University of British Columbia, Okanagan campus</a>, and a citizen of the Vuntut Gwitchin First Nation. I split my time between Kelowna and Whitehorse, and living between the Okanagan and the Yukon shapes the question behind most of my work: who owns the technology a community depends on, and who controls its data?</p>
+
+      <p>In November 2025 I founded <a href="https://fireweedai.ca">Fireweed AI</a>, a sovereign AI infrastructure and productivity company serving First Nations governments and Canadian public institutions under the <a href="https://fnigc.ca/">OCAP®</a> principles of Indigenous data governance. I also founded Fireweed Works, a Canadian alternative to Microsoft 365.</p>
+
+      <p>My electives focus on deep learning, applied machine learning, network and cloud security, and embedded systems. Next, I want to study how AI agents, and the systems they are built on, can work over sovereign data under governance that can actually be enforced.</p>
+    </section>
+
+    <h2 id="research">Research interests</h2>
+    <p class="lede">Three questions I keep running into while building Fireweed, and the ones I want to work on in a research master’s.</p>
+    <ol class="research">
+      <li>
+        <h3>Data governance that software can enforce</h3>
+        <p class="q">How can AI tools use a community’s data while ownership and control stay with the community, enforced by the system rather than promised in a policy?</p>
+        <p class="so-far"><b>So far</b> Research collaborator with an Indigenous-led community partner and a federal research agency, leading the design of an OCAP®-aligned data governance layer for AI tools. I’m also helping integrate Indigenous data governance frameworks (OCAP®, CARE, and Métis and Inuit governance) into a university AI-ethics platform.</p>
+      </li>
+      <li>
+        <h3>Agents over private data</h3>
+        <p class="q">When an AI agent can read an organisation’s mail, files and chat, how do you limit what it sees, show what it saw, and take that access back?</p>
+        <p class="so-far"><b>So far</b> Building the connection that lets Fireweed AI’s assistant work with a Fireweed Works account, and the controls that switch that access on and off.</p>
+      </li>
+      <li>
+        <h3>Isolation on shared hardware</h3>
+        <p class="q">On shared servers and GPUs, what can one tenant learn about another, and what does that mean for hosting a community’s data and models?</p>
+        <p class="so-far"><b>So far</b> Studying cross-tenant information leakage on shared server hardware this fall, with deep learning in CMPE 401 and classical machine learning in ENGR 418.</p>
+      </li>
+    </ol>
+    <p class="research-note">My capstone asks a related question in another field: how do engineers come to trust a simulation they can’t check by hand?</p>
+   </div>
+
+   <div class="col-side">
+    <div class="callout">
+      <p><strong>Graduate school:</strong> I’m applying to research master’s programs in electrical and computer engineering for Fall 2027. Interested in sovereign AI, Indigenous data governance or my capstone? I’d like to hear from you at <a href="mailto:cole@fireweedai.ca">cole@fireweedai.ca</a>. My <a href="cv/">CV</a> has the details.</p>
+    </div>
+
+    <h2>News</h2>
+    <ul class="news">
+      <li>
+        <time datetime="2026-12">2026-12</time>
+        <p>Finished Term 1 of my ENGR 499 capstone with <a href="https://dialogdesign.ca/">DIALOG</a>: scope and design specifications are done, and Team S11 is now in concept design.</p>
+      </li>
+      <li>
+        <time datetime="2026-10-27">2026-10-27</time>
+        <p>DIALOG merged our three competing capstone concepts into one scope. The OpenFOAM wrapper that David and I proposed became the simulation-presets deliverable.</p>
+      </li>
+      <li>
+        <time datetime="2026">2026</time>
+        <p>Took part in the WWF Arctic Youth Dialogue in Brussels, bringing a northern Indigenous perspective to EU Arctic youth policy discussions.</p>
+      </li>
+      <li>
+        <time datetime="2025-11">2025-11</time>
+        <p>Founded <a href="https://fireweedai.ca">Fireweed AI</a>, sovereign AI infrastructure for First Nations governments and Canadian public institutions.</p>
+      </li>
+    </ul>
+
+    <h2>Highlights</h2>
+    <ul class="entries">
+      <li>
+        <span class="title">2nd in Canada, 11th internationally</span>
+        <span class="org">UBC Okanagan Marine Robotics (OKMR), as VP Finance</span>
+      </li>
+      <li>
+        <span class="title">ENGR 499 Capstone, Team S11</span>
+        <span class="org">UBC Okanagan × DIALOG</span>
+        <span class="when">2026–2027</span>
+      </li>
+      <li>
+        <span class="title">WWF Arctic Youth Dialogue</span>
+        <span class="org">Brussels, Belgium</span>
+        <span class="when">2026</span>
+      </li>
+      <li>
+        <span class="title">Founder, Fireweed AI</span>
+        <span class="org">Sovereign AI infrastructure under OCAP® principles</span>
+        <span class="when">2025</span>
+      </li>
+    </ul>
+   </div>
+
+    <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
+  </main>
+</div>
+<script src="assets/site.js?v=20261218b"></script>
+</body>
+</html>
