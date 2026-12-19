@@ -5,6 +5,7 @@ Personal site. Plain HTML, CSS and a little JavaScript: no build step.
 ```
 index.html              Home: bio, research interests, news, highlights
 experience/index.html   Experience & Service, skills
+life/index.html         Life: home, sport, coffee, design, places
 cv/index.html           CV; "Download PDF" serves cv/Cole-Robulack-CV.pdf, "Print this page" prints it
 cv/Cole-Robulack-CV.pdf Static CV for reviewers (regenerate after every CV change, see below)
 assets/style.css        All styles (light, dark and seasonal colours are the variables at the top)
@@ -15,9 +16,9 @@ assets/cole.jpg         Your headshot
 
 ## Editing
 
-- The sidebar and the small script in `<head>` are repeated on all three pages. Change them in all three.
+- The sidebar and the small script in `<head>` are repeated on all four pages. Change them in all four.
 - Browsers keep the stylesheet and script for up to 10 minutes. Each page links them with `?v=…`;
-  when you change `style.css` or `site.js`, change that value on all three pages so visitors get the new files.
+  when you change `style.css` or `site.js`, change that value on all four pages so visitors get the new files.
 - News items are the `<li>` entries under `<h2>News</h2>` in `index.html`, newest first.
 - The banner follows the season: spring (Apr–May), summer (Jun–Aug), fall (Sep–Oct), winter (Nov–Mar).
   Add `?season=summer` (or spring, fall, winter) to any page's address to preview another season.

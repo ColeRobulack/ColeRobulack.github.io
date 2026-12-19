@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life — Cole Robulack</title>
+  <meta name="description" content="Cole Robulack outside work: home in the Yukon, basketball, training, coffee, design and travel.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css?v=20261219g">
+  <script>
+    (function () {
+      var d = document.documentElement, t, s;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.dataset.theme = t;
+      try { s = new URLSearchParams(location.search).get("season"); } catch (e) {}
+      if (!/^(spring|summer|fall|winter)$/.test(s || "")) {
+        var m = new Date().getMonth();
+        s = m >= 3 && m <= 4 ? "spring" : m >= 5 && m <= 7 ? "summer" : m >= 8 && m <= 9 ? "fall" : "winter";
+      }
+      d.dataset.season = s;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window &&
+          "IntersectionObserverEntry" in window && "isIntersecting" in IntersectionObserverEntry.prototype) {
+        d.classList.add("reveal");
+        var unhide = function () { if (!window.__revealReady) d.classList.remove("reveal"); };
+        document.addEventListener("DOMContentLoaded", unhide);
+        setTimeout(unhide, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <a class="name" href="../">Cole Robulack</a>
+    <div class="role">Electrical Engineering, UBC Okanagan<br>Founder, Fireweed AI</div>
+
+    <ul class="contact">
+      <li>
+        <button class="copy-email" type="button" data-user="cole" data-domain="fireweedai.ca" aria-label="Copy email address">
+          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>cole <span class="at">[at]</span> fireweedai.ca</span>
+          <span class="toast" aria-live="polite"></span>
+        </button>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        BASc, Class of 2027
+      </li>
+      <li class="quiet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Kelowna, BC ⇄ Whitehorse, YT
+      </li>
+    </ul>
+
+    <div class="socials">
+      <a href="https://github.com/ColeRobulack" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/cole-robulack" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a href="https://fireweedai.ca" aria-label="Fireweed AI" title="Fireweed AI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+    </div>
+
+    <div class="daylight">
+      <div class="dl-head"><span>Daylight today</span><span data-season-label></span></div>
+      <div class="dl-row" data-lat="60.7212" data-place="Whitehorse">
+        <span>Whitehorse</span><span class="dl-bar" aria-hidden="true"><span></span></span><span class="dl-val">–</span>
+      </div>
+      <div class="dl-row" data-lat="49.8880" data-place="Kelowna">
+        <span>Kelowna</span><span class="dl-bar" aria-hidden="true"><span></span></span><span class="dl-val">–</span>
+      </div>
+    </div>
+
+    <hr>
+
+    <nav class="nav" aria-label="Main">
+      <a href="../"><span class="num">01</span>Home</a>
+      <a href="../experience/"><span class="num">02</span>Experience &amp; Service</a>
+      <a href="../cv/"><span class="num">03</span>CV</a>
+      <a href="../life/" aria-current="page"><span class="num">04</span>Life</a>
+    </nav>
+
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </aside>
+
+  <main id="main" class="card-grid life">
+    <h1>Life</h1>
+    <p class="lede">Most of this site is about work. This page is about the rest.</p>
+    <h2 class="sr-only">Outside work</h2>
+
+    <article class="card">
+      <div class="card-head"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg>Home</h3><span class="badge">Whitehorse ⇄ Kelowna</span></div>
+      <p>My Tlingit name is Koołseen. I was born and raised in Whitehorse. I’m a citizen of Vuntut Gwitchin First Nation, whose community is Old Crow, a fly-in village above the Arctic Circle. These days I split the year between the Yukon and Kelowna, where I’m finishing my degree, and I stay involved in Arctic youth policy.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-1L19 8.5a2.1 2.1 0 0 0-3-3L5.5 16z"/><path d="M14.5 7l2.5 2.5"/></svg>Design</h3><span class="badge">Clothes to code</span></div>
+      <p>I like things that are well made, from clothes to software. This site is plain HTML, CSS and a little JavaScript, with no trackers and no web fonts, and there’s a bear cub in the <a href="../">home page</a> banner.</p>
+    </article>
+
+    <article class="card">
+      <img class="card-photo" src="../assets/life/moving.jpg" alt="Cole taking a mirror selfie in a gym, between red and white weight machines" width="768" height="1024" loading="lazy" style="object-position: 50% 40%">
+      <div class="card-head"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/><path d="M5.6 5.6c3 2.6 3 10.2 0 12.8M18.4 5.6c-3 2.6-3 10.2 0 12.8"/></svg>Moving</h3><span class="badge">Pickup · bike · run · lift</span></div>
+      <p>I’m happiest back in the Yukon, playing pickup basketball with old coaches and teammates. The rest of the year I cycle, run and lift.</p>
+    </article>
+
+    <article class="card">
+      <img class="card-photo" src="../assets/life/coffee.jpg" alt="Cole laughing with four friends around a café table with coffee cups" width="1024" height="768" loading="lazy">
+      <div class="card-head"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8.5 3.5c-.6.8-.6 1.7 0 2.5M12.5 3.5c-.6.8-.6 1.7 0 2.5"/></svg>Coffee</h3><span class="badge">Latte art</span></div>
+      <p>I’m into coffee, enough that my ENGR 418 team built <a href="../experience/#latte-coach">Latte Coach</a>, a model that judges latte art from one phone photo. It learned from 55 photos of 35 of our own pours.</p>
+    </article>
+
+    <article class="card wide photo-wide">
+      <img class="card-photo" src="../assets/life/brussels.jpg" alt="Cole and Stella Argentopoulos drafting policy recommendations on laptops at the Arctic Youth Dialogue in Brussels" width="1800" height="1200" loading="lazy">
+      <div class="card-head"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>Brussels</h3><span class="badge">Aug 2026</span></div>
+      <p>Working on our policy recommendations with Stella Argentopoulos at the Arctic Youth Dialogue.</p>
+      <p class="credit">Photo: Sophia Stedman</p>
+    </article>
+
+    <article class="card wide">
+      <div class="card-head"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>This year, in places</h3><span class="badge">2026</span></div>
+      <ul class="chips">
+        <li>Whitehorse</li>
+        <li>Kelowna</li>
+        <li>Ottawa</li>
+        <li>Montréal</li>
+        <li>Calgary</li>
+        <li>Brussels</li>
+        <li>Toronto</li>
+        <li>Waterloo</li>
+        <li>Mallorca</li>
+      </ul>
+      <p class="next">Next: Tromsø, Norway, for the Arctic Frontiers Student Forum.</p>
+    </article>
+
+    <h2 class="year">More from 2026</h2>
+    <div class="gallery">
+      <figure>
+        <img src="../assets/life/brussels-rooftop.jpg" alt="Cole and Stella laughing during a work session on a rooftop in Brussels" width="1400" height="933" loading="lazy">
+        <figcaption>Brussels · Arctic Youth Dialogue. Photo: Sophia Stedman</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/life/brussels-eu.jpg" alt="Three people sitting on the floor in front of windows printed with EU flags, one typing on a laptop" width="768" height="1024" loading="lazy">
+        <figcaption>Brussels</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/life/brussels-evening.jpg" alt="Six people raising glasses of beer on a Brussels square in the evening" width="1024" height="768" loading="lazy">
+        <figcaption>Brussels</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/life/mallorca-dinner.jpg" alt="A long shared dinner table under a sunlit awning in Mallorca" width="768" height="1024" loading="lazy">
+        <figcaption>Mallorca</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/life/montreal-mila.jpg" alt="Cole and six others at Mila’s Indigenous Pathfinders in AI program, in front of a black curtain" width="1024" height="768" loading="lazy">
+        <figcaption>Montréal · Indigenous Pathfinders in AI, Mila</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/life/mallorca-ride.jpg" alt="A spin-bike class on a terrace in Mallorca in the evening, seen from the saddle" width="768" height="1024" loading="lazy">
+        <figcaption>Mallorca</figcaption>
+      </figure>
+    </div>
+
+    <nav class="pager" aria-label="Pages">
+      <a href="../cv/">← CV</a>
+      <a href="../">Home →</a>
+    </nav>
+
+    <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
+  </main>
+</div>
+<script src="../assets/site.js?v=20261219g"></script>
+</body>
+</html>
