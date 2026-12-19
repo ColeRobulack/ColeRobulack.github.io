@@ -9,7 +9,7 @@
   <meta property="og:description" content="I build technology that communities can own.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261219b">
+  <link rel="stylesheet" href="assets/style.css?v=20261219c">
   <script>
     (function () {
       var d = document.documentElement, t, s;
@@ -137,6 +137,11 @@
               <circle cx="19" cy="23" r="2.2"/><circle cx="21" cy="17" r="1.8"/><circle cx="20" cy="12" r="1.4"/>
             </g>
           </symbol>
+          <!-- igloo rows, so it can be built block by block -->
+          <clipPath id="ig1" clipPathUnits="userSpaceOnUse"><rect x="-26" y="-6.1" width="52" height="7"/></clipPath>
+          <clipPath id="ig2" clipPathUnits="userSpaceOnUse"><rect x="-26" y="-11.6" width="52" height="5.6"/></clipPath>
+          <clipPath id="ig3" clipPathUnits="userSpaceOnUse"><rect x="-26" y="-16.6" width="52" height="5.1"/></clipPath>
+          <clipPath id="ig4" clipPathUnits="userSpaceOnUse"><rect x="-26" y="-23" width="52" height="6.5"/></clipPath>
         </defs>
 
         <rect width="760" height="240" fill="url(#sky)"/>
@@ -190,6 +195,54 @@
         <use href="#fireweed" x="642" y="118" width="38" height="114"/>
         <use href="#fireweed" x="676" y="98" width="42" height="130"/>
         <use href="#fireweed" x="710" y="134" width="30" height="92"/>
+
+        <!-- bear cub, its igloo and its swing (animated by site.js; sits on the swing without JS) -->
+        <g id="critters">
+          <g id="igloo" class="s-winter" transform="translate(255 225) scale(1.5)">
+            <g class="igloo-row"><path class="igloo-block" d="M-24 0 A24 21 0 0 1 24 0 Z" clip-path="url(#ig1)"/><path class="igloo-seam" d="M-16 0V-6M-6 0V-6M4 0V-6M14 0V-6"/></g>
+            <g class="igloo-row"><path class="igloo-block" d="M-24 0 A24 21 0 0 1 24 0 Z" clip-path="url(#ig2)"/><path class="igloo-seam" d="M-23 -6H23M-11 -6V-11.5M-1 -6V-11.5M9 -6V-11.5"/><path class="igloo-door" d="M-6 0 A6 8 0 0 1 6 0 Z"/></g>
+            <g class="igloo-row"><path class="igloo-block" d="M-24 0 A24 21 0 0 1 24 0 Z" clip-path="url(#ig3)"/><path class="igloo-seam" d="M-20 -11.5H20M-6 -11.5V-16.5M4 -11.5V-16.5"/></g>
+            <g class="igloo-row"><path class="igloo-block" d="M-24 0 A24 21 0 0 1 24 0 Z" clip-path="url(#ig4)"/><path class="igloo-seam" d="M-14.8 -16.5H14.8"/></g>
+          </g>
+          <g id="swing">
+            <path class="swing-wood" d="M554 225 L561 173 M602 225 L595 173" fill="none" stroke-width="3" stroke-linecap="round"/>
+            <path class="swing-wood" d="M556 173.5 H600" fill="none" stroke-width="3.4" stroke-linecap="round"/>
+            <g id="swing-arm">
+              <path class="swing-rope" d="M571 175 V210 M585 175 V210" fill="none" stroke-width="1"/>
+              <rect class="swing-seat" x="567" y="209.5" width="22" height="3.2" rx="1.2"/>
+            </g>
+          </g>
+          <g id="bear" transform="translate(578 211.6)">
+            <g class="bear-skis" style="opacity: 0">
+              <path class="ski" d="M-13 0.6 H11 Q14 0.6 15.5 -1.8" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+              <path class="ski" d="M-11 2 H13 Q16 2 17.5 -0.4" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <g class="bl1" transform="translate(-1.6 -2.4)"><rect class="bear-dark" x="-6.2" y="-7.5" width="4.8" height="8" rx="2.3"/></g>
+            <g class="bl2" transform="translate(1.6 -2.4)"><rect class="bear-dark" x="1.4" y="-7.5" width="4.8" height="8" rx="2.3"/></g>
+            <g class="bear-torso">
+              <ellipse class="bear-fur" cx="0" cy="-10.5" rx="8" ry="8.2"/>
+              <ellipse class="bear-light" cx="0" cy="-9" rx="4.8" ry="5.2"/>
+              <g class="al" transform="translate(-7 -15) rotate(165)"><ellipse class="bear-dark" cx="0" cy="3.6" rx="2.5" ry="4.3"/></g>
+              <g class="ar" transform="translate(7 -15) rotate(-165)"><ellipse class="bear-dark" cx="0" cy="3.6" rx="2.5" ry="4.3"/></g>
+              <path class="bear-scarf s-winter" d="M-6.5 -17.2 Q0 -14.2 6.5 -17.2 L6.8 -15 Q0 -11.8 -6.8 -15 Z"/>
+              <path class="bear-scarf s-winter" d="M3 -15.2 L5.6 -9.6 L8 -10.6 L5.8 -15.6 Z"/>
+              <g class="bear-head" transform="translate(0 -23)">
+                <circle class="bear-fur" cx="-6.2" cy="-6.4" r="3.2"/><circle class="bear-pink" cx="-6.2" cy="-6.4" r="1.6"/>
+                <circle class="bear-fur" cx="6.2" cy="-6.4" r="3.2"/><circle class="bear-pink" cx="6.2" cy="-6.4" r="1.6"/>
+                <circle class="bear-fur" cx="0" cy="0" r="8.6"/>
+                <g class="bear-face">
+                  <ellipse class="bear-light" cx="0" cy="2.8" rx="3.8" ry="2.9"/>
+                  <ellipse class="bear-ink" cx="0" cy="1.6" rx="1.4" ry="1"/>
+                  <path class="bear-ink-line" d="M0 2.6 V3.5 M-1.3 4 Q0 5 1.3 4" fill="none" stroke-width="0.5" stroke-linecap="round"/>
+                  <circle class="bear-ink" cx="-3.2" cy="-1.2" r="1.15"/><circle class="bear-ink" cx="3.2" cy="-1.2" r="1.15"/>
+                  <circle fill="#ffffff" cx="-2.8" cy="-1.6" r="0.38"/><circle fill="#ffffff" cx="3.6" cy="-1.6" r="0.38"/>
+                  <circle class="bear-pink" cx="-5.2" cy="2.2" r="1.3" opacity="0.55"/><circle class="bear-pink" cx="5.2" cy="2.2" r="1.3" opacity="0.55"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g id="bear-fx"></g>
+        </g>
 
         <!-- winter: falling snow -->
         <g class="s-winter">
@@ -338,6 +391,6 @@
     <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
   </main>
 </div>
-<script src="assets/site.js?v=20261219b"></script>
+<script src="assets/site.js?v=20261219c"></script>
 </body>
 </html>

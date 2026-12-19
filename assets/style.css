@@ -52,6 +52,11 @@
   --fw-fluff: #ffffff;
   --fw-fluff-op: 0;
 
+  /* bear cub's igloo */
+  --igloo: #ffffff;
+  --igloo-seam: #b6c3d6;
+  --igloo-door: #334155;
+
   /* title reveal: colour of the light sweep */
   --sweep: #db2777;
 }
@@ -87,6 +92,9 @@
   --spring-green: #3b4a2a;
   --fall-gold: #5a4520;
   --fw-fluff: #e2e8f0;
+  --igloo: #dbe3ee;
+  --igloo-seam: #8796ab;
+  --igloo-door: #0f172a;
   --sweep: #fbcfe8;
 }
 
@@ -340,6 +348,30 @@ main {
   from { transform: translate(0, calc(-24px - var(--y, 0px))); }
   to   { transform: translate(14px, calc(250px - var(--y, 0px))); }
 }
+
+/* bear cub (drawn in the banner SVG, moved by site.js) */
+.banner .bear-fur { fill: #8d5a35; }
+.banner .bear-dark { fill: #6e4527; }
+.banner .bear-light { fill: #e6c296; }
+.banner .bear-ink { fill: #1c1917; }
+.banner .bear-ink-line { stroke: #1c1917; }
+.banner .bear-pink { fill: #f4a3b8; }
+.banner .bear-scarf { fill: #db2777; }
+[data-theme="dark"] .banner .bear-fur { fill: #a06a42; }
+[data-theme="dark"] .banner .bear-dark { fill: #7d5131; }
+.banner .ski { stroke: #be185d; }
+.banner .swing-wood { stroke: #8b5e3c; }
+.banner .swing-rope { stroke: #a8a29e; }
+.banner .swing-seat { fill: #a16207; }
+.banner .igloo-block { fill: var(--igloo); stroke: var(--igloo-seam); stroke-width: 0.6; }
+.banner .igloo-seam { fill: none; stroke: var(--igloo-seam); stroke-width: 0.6; }
+.banner .igloo-door { fill: var(--igloo-door); }
+.banner .fx-puff { fill: var(--igloo); }
+.banner .fx-text { font-family: var(--sans); font-weight: 700; }
+.banner .fx-z { fill: var(--scene-label); }
+.banner .fx-note { fill: var(--accent); }
+.banner .fx-heart { fill: #ec4899; }
+.banner #bear { cursor: pointer; }
 
 /* ---------- main content ---------- */
 
