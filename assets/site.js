@@ -485,9 +485,10 @@
 
     function layout() {
       layoutRaf = 0;
-      var W = svg.getBoundingClientRect().width, H = list.offsetHeight;
+      var box = svg.getBoundingClientRect(), W = box.width, H = box.height || list.offsetHeight;
       if (!W || !H) return;
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("preserveAspectRatio", "xMinYMin meet");
       svg.setAttribute("width", W); svg.setAttribute("height", H);
       gLines.textContent = ""; gNodes.textContent = ""; gScenery.textContent = ""; gScenes.textContent = "";
       var rows = Array.prototype.filter.call(list.children, shown);
@@ -782,7 +783,7 @@
         if (status) {
           var n = Array.prototype.filter.call(list.querySelectorAll(".t-item, .t-mark"), function (li) { return getComputedStyle(li).display !== "none"; }).length;
           var nouns = { all: ["stop", "stops"], work: ["work stop", "work stops"], research: ["research stop", "research stops"], projects: ["project", "projects"],
-                        talks: ["talk", "talks"], programs: ["program", "programs"], service: ["service or media stop", "service and media stops"] };
+                        talks: ["talk or event", "talks and events"], programs: ["program", "programs"], service: ["service or media stop", "service and media stops"] };
           var w = nouns[b.dataset.filter] || nouns.all;
           status.textContent = (b.dataset.filter === "all" ? "Showing all " : "Showing ") + n + " " + w[n === 1 ? 0 : 1];
         }
