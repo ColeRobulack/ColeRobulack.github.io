@@ -421,6 +421,390 @@
     });
   }
 
+  // ---- experience: a path through time, with the bear walking it as you scroll ----
+  var trail = document.getElementById("trail");
+  if (trail) (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = trail.querySelector(".trail-svg");
+    var list = trail.querySelector(".trail-list");
+    var gLines = svg.querySelector(".tr-lines");
+    var gNodes = svg.querySelector(".tr-nodes");
+    var gScenery = svg.querySelector(".tr-scenery"), gScenes = svg.querySelector(".tr-scenes");
+    var tpls = {};
+    Array.prototype.forEach.call(svg.querySelectorAll("[data-tpl]"), function (t) { tpls[t.dataset.tpl] = t; });
+    var walked = svg.querySelector(".tr-walked");
+    var bear = svg.querySelector("#trail-bear");
+    var inner = bear.querySelector(".tb-in");
+    var legL = bear.querySelector(".tb-l1"), legR = bear.querySelector(".tb-l2");
+    var armL = bear.querySelector(".tb-al"), armR = bear.querySelector(".tb-ar");
+    var face = bear.querySelector(".tb-face");
+    var bubble = svg.querySelector(".tr-bubble");
+    var bubbleRect = bubble.querySelector("rect"), bubbleText = bubble.querySelector("text");
+    var cursorArt = svg.querySelector(".tr-cursor");
+    var taps = [], swipeAt = 0, swipeFrom = null, lockUntil = 0;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var WAVE = 520;                       // px of page per left-right swing of the path
+    var geo = null, raf = 0, layoutRaf = 0;
+    var lastY = null, phase = 0, restTimer = 0, facingUp = false;
+    var hopUntil = 0, waveUntil = 0, bubbleUntil = 0, animRaf = 0;
+
+    function el(name, attrs, parent) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function shown(li) { return li.offsetParent !== null; }
+    // vertical anchor of a row, in trail coordinates (offsetTop ignores the title-reveal transform)
+    function anchor(li) {
+      var t;
+      if (li.classList.contains("t-item")) { t = li.querySelector(".card-head"); return t.offsetTop + Math.min(t.offsetHeight, 24) / 2; }
+      if (li.classList.contains("t-mark")) { t = li.querySelector(".t-date"); return t.offsetTop + t.offsetHeight / 2; }
+      t = li.querySelector("h2, span") || li;
+      return t.offsetTop + t.offsetHeight / 2;
+    }
+    function xAt(y) { return geo.cx + geo.amp * Math.sin((2 * Math.PI * (y - geo.y0)) / WAVE); }
+    function lenAt(y) {
+      var p = geo.pts, lo = 0, hi = p.length - 1;
+      if (y <= p[0].y) return 0;
+      if (y >= p[hi].y) return geo.total;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (p[mid].y <= y) lo = mid; else hi = mid; }
+      var f = (y - p[lo].y) / (p[hi].y - p[lo].y);
+      return p[lo].len + f * (p[hi].len - p[lo].len);
+    }
+    // the same "random" numbers every time, so the scenery never jumps around
+    function rand(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
+    function stamp(name, x, y, s, parent) {
+      var t = tpls[name]; if (!t) return null;
+      var g = t.cloneNode(true); g.removeAttribute("data-tpl");
+      g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + s.toFixed(3) + ")");
+      parent.appendChild(g); return g;
+    }
+    function pathD(pts) { return pts.map(function (q, i) { return (i ? "L" : "M") + q.x.toFixed(1) + " " + q.y.toFixed(1); }).join(" "); }
+
+    function layout() {
+      layoutRaf = 0;
+      var W = svg.getBoundingClientRect().width, H = list.offsetHeight;
+      if (!W || !H) return;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("width", W); svg.setAttribute("height", H);
+      gLines.textContent = ""; gNodes.textContent = ""; gScenery.textContent = ""; gScenes.textContent = "";
+      var rows = Array.prototype.filter.call(list.children, shown);
+      if (!rows.length) return;
+      var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+      var small = W / rem < 90;
+      var main = trail.closest("main");
+      var pad = main ? Math.max(0, trail.getBoundingClientRect().left - main.getBoundingClientRect().left) : 0;
+      geo = { pad: pad, W: W, cx: W * 0.62, amp: W * (small ? 0.07 : 0.075), lanes: [W * 0.07, W * 0.15, W * 0.23],
+              y0: anchor(rows[0]), yEnd: anchor(rows[rows.length - 1]), scale: small ? 1.1 : 1.55, nodes: [] };
+      geo.rem = rem; geo.scale *= rem; svg.style.setProperty("--rem", rem.toFixed(3));
+      var nowLi = list.querySelector(".t-now");
+      var yNow = nowLi && shown(nowLi) ? anchor(nowLi) : geo.y0;
+      // the path itself, sampled every 16px so we know its length at any height
+      var pts = [], len = 0, prev = null;
+      for (var y = geo.y0; ; y += 16) {
+        if (y > geo.yEnd) y = geo.yEnd;
+        var q = { y: y, x: xAt(y) };
+        if (prev) len += Math.hypot(q.x - prev.x, q.y - prev.y);
+        q.len = len; pts.push(q); prev = q;
+        if (y >= geo.yEnd) break;
+      }
+      geo.pts = pts; geo.total = len;
+      var future = pts.filter(function (q) { return q.y <= yNow + 8; });
+      var past = pts.filter(function (q) { return q.y >= yNow; });
+      if (future.length > 1) el("path", { "class": "tr-dirt tr-future", d: pathD(future) }, gLines);
+      if (past.length > 1) el("path", { "class": "tr-dirt", d: pathD(past) }, gLines);
+      walked.setAttribute("d", pathD(pts));
+      // rails: one per role, from its card (most recent) down to where it started
+      var ends = {};
+      rows.forEach(function (li) {
+        var key = li.dataset.rail; if (!key) return;
+        var r = ends[key] || (ends[key] = { lane: null, top: null, bottom: null });
+        if (li.dataset.lane != null) r.lane = Number(li.dataset.lane);
+        var a = anchor(li);
+        if (li.dataset.edge === "end") r.top = a;
+        if (li.dataset.edge === "start") r.bottom = a;
+      });
+      var laneOf = {};
+      Object.keys(ends).forEach(function (key) {
+        var r = ends[key]; if (r.lane == null || r.top == null || r.bottom == null) return;
+        laneOf[key] = r.lane;
+        var x = geo.lanes[r.lane];
+        el("line", { "class": "tr-rail", x1: x, x2: x, y1: r.top, y2: r.bottom, style: "--rail: var(--r-" + key + ")" }, gLines);
+      });
+      // a stop for every row
+      rows.forEach(function (li) {
+        var a = anchor(li), key = li.dataset.rail, x, cls = "tr-node", r = 5;
+        if (li.classList.contains("t-year")) { x = xAt(a); cls += " year"; r = 6.5; }
+        else if (li.classList.contains("t-now")) { x = xAt(a); cls += " now"; r = 6; }
+        else if (li.classList.contains("t-start")) { x = xAt(a); cls += " year"; r = 6; }
+        else if (key && laneOf[key] != null) { x = geo.lanes[laneOf[key]]; cls += " role"; r = li.classList.contains("t-mark") ? 3.5 : 5.5; }
+        else if (key) { x = xAt(a); cls += " role"; r = li.classList.contains("t-mark") ? 3.5 : 5; }
+        else { x = xAt(a); }
+        var style = key ? "--rail: var(--r-" + key + ")" : "";
+        if (li.classList.contains("t-item") || li.classList.contains("t-mark")) {
+          el("line", { "class": "tr-link", x1: x + r + 1, x2: W - 3, y1: a, y2: a }, gLines);
+        }
+        var c = el("circle", { "class": cls, cx: x, cy: a, r: (r * geo.rem).toFixed(2), style: style }, gNodes);
+        geo.nodes.push({ y: a, li: li, circle: c, card: li.querySelector(".t-card"), word: li.dataset.bear || "", visited: false });
+      });
+      // landmarks for stops that have a place (or a thing) of their own
+      var boxes = [];
+      rows.forEach(function (li) {
+        var name = li.dataset.scene; if (!name || !tpls[name]) return;
+        var a = anchor(li), s, x, y;
+        if (li.classList.contains("t-now")) { s = (small ? 0.7 : 0.95) * geo.rem; x = xAt(a) + (small ? 15 : 26) * geo.rem; y = a + 8 * geo.rem; }
+        else if (li.classList.contains("t-start")) { s = (small ? 0.6 : 0.85) * geo.rem; x = xAt(a) + (small ? 15 : 24) * geo.rem; y = a + 7 * geo.rem; }
+        else {
+          var room = li.offsetTop + li.offsetHeight - 16 - (a + 14);
+          s = Math.min((small ? 0.6 : 1) * geo.rem, room / 56);
+          if (s < 0.35) return;
+          x = geo.cx;
+          s = Math.min(s, (W - 2 - x) / 44, (x - geo.lanes[2] - 4) / 44);
+          if (s < 0.35) return;
+          y = a + 14 + 56 * s;
+        }
+        stamp(name, x, y, s, gScenes);
+        boxes.push({ x0: x - 44 * s, x1: x + 44 * s, y0: y - 58 * s, y1: y + 3 });
+      });
+      // everyday scenery along both sides of the path, seasonal like the banner
+      var step = (small ? 64 : 34) * geo.rem, placed = [], kinds = ["spruce", "spruce", "aspen", "grass", "grass", "rock", "flower"];
+      for (var i = 0, yy = geo.y0 + 18; yy < geo.yEnd - 14; i++, yy += step) {
+        var gy = yy + (rand(i * 3 + 3) - 0.5) * step * 0.6;
+        var px = xAt(gy), sc = (small ? 0.62 + rand(i * 11 + 7) * 0.3 : 0.95 + rand(i * 11 + 7) * 0.5) * geo.rem;
+        var gap = 10 * geo.rem + 7 * sc;
+        var left = [geo.lanes[2] + 7 * sc + 4, px - gap], right = [px + gap, W - 4 - 7 * sc];
+        var zone = rand(i * 3 + 1) < 0.5 ? left : right;
+        if (zone[1] - zone[0] < 4) zone = zone === left ? right : left;
+        if (zone[1] - zone[0] < 4) continue;
+        var gx = zone[0] + rand(i * 3 + 2) * (zone[1] - zone[0]);
+        var hit = boxes.some(function (b) { return gx > b.x0 - 6 && gx < b.x1 + 6 && gy > b.y0 - 4 && gy - 26 * sc < b.y1 + 4; }) ||
+                  geo.nodes.some(function (n) { return n.y > gy - 27 * sc - 4 && n.y < gy + 5; }) ||
+                  placed.some(function (p) { return Math.abs(p.x - gx) < 9 * (p.s + sc) && gy > p.y - 26 * p.s - 2 && gy - 26 * sc < p.y + 2; });
+        if (hit) continue;
+        placed.push({ x: gx, y: gy, s: sc });
+        stamp(kinds[Math.floor(rand(i * 7 + 5) * kinds.length)], gx, gy, sc, gScenery);
+      }
+      trail.classList.add("ready");
+      bubble.classList.remove("show");
+      lastY = null;
+      update();
+    }
+    function queueLayout() { if (!layoutRaf) layoutRaf = requestAnimationFrame(layout); }
+
+    function showBubble(word, now) {
+      if (reduce.matches || !word) return;
+      bubbleText.textContent = word;
+      bubbleUntil = now + 1700;
+      bubble.classList.add("show");
+      tick();
+    }
+
+    var hereCard = null;
+    function update() {
+      raf = 0;
+      if (!geo) return;
+      var now = performance.now();
+      var top = trail.getBoundingClientRect().top;
+      var still = reduce.matches;
+      var y = still ? geo.y0 : clamp(window.innerHeight * 0.45 - top, geo.y0, geo.yEnd);
+      if (!still) {
+        var vh = window.innerHeight, sy = window.scrollY, maxS = Math.max(0, document.documentElement.scrollHeight - vh);
+        var zone = vh * 0.5;
+        if (sy < zone) y = geo.y0 + (y - geo.y0) * (sy / zone);
+        if (maxS - sy < zone) y = geo.yEnd + (y - geo.yEnd) * Math.max(0, maxS - sy) / zone;
+      }
+      var dy = lastY == null ? 0 : y - lastY;
+      var prevY = lastY == null ? y : lastY;
+      lastY = y;
+      if (dy < 0 || Math.abs(dy) > 200) bubble.classList.remove("show");
+      var x = xAt(y);
+      walked.style.strokeDasharray = still ? "0 " + (geo.total + 10) : lenAt(y).toFixed(1) + " " + (geo.total + 10);
+
+      // stops behind the bear are visited; the card beside it is highlighted
+      var best = null, bestD = 1e9;
+      geo.nodes.forEach(function (n) {
+        var v = !still && n.y <= y + 1;
+        if (v !== n.visited) { n.visited = v; n.circle.classList.toggle("visited", v); }
+        if (n.card) { var d = Math.abs(n.y - y); if (d < bestD) { bestD = d; best = n.card; } }
+        if (dy > 0 && n.word && n.y > prevY && n.y <= y + 0.5) showBubble(n.word, now);
+      });
+      if (still || bestD > 90) best = null;
+      if (best !== hereCard) {
+        if (hereCard) hereCard.classList.remove("here");
+        if (best) best.classList.add("here");
+        hereCard = best;
+      }
+
+      // walk cycle driven by how far you scrolled, not by time
+      if (!still && Math.abs(dy) > 0.2) {
+        phase += Math.abs(dy) / 6;
+        var s = Math.sin(phase);
+        legL.setAttribute("transform", "translate(-1.6 " + (-2.4 - Math.max(0, s) * 2.4).toFixed(2) + ")");
+        legR.setAttribute("transform", "translate(1.6 " + (-2.4 - Math.max(0, -s) * 2.4).toFixed(2) + ")");
+        inner.setAttribute("transform", "translate(0 " + (-Math.abs(s) * 0.9).toFixed(2) + ")");
+        if (now > waveUntil && !swipeAt) {
+          armL.setAttribute("transform", "translate(-7 -15) rotate(" + (20 + s * 16).toFixed(1) + ")");
+          armR.setAttribute("transform", "translate(7 -15) rotate(" + (-20 + s * 16).toFixed(1) + ")");
+        }
+        facingUp = dy < 0;
+        face.style.opacity = facingUp ? "0" : "";
+        clearTimeout(restTimer);
+        restTimer = setTimeout(rest, 180);
+      }
+      if (!still && dy > 0 && y >= geo.yEnd - 0.5 && prevY < geo.yEnd - 0.5) { wave(now, 1600); }
+
+      var hop = now < hopUntil ? Math.sin(Math.PI * (1 - (hopUntil - now) / 380)) * 7 : 0;
+      var tilt = still ? 0 : Math.atan(geo.amp * 2 * Math.PI / WAVE * Math.cos((2 * Math.PI * (y - geo.y0)) / WAVE)) * 57.3 * -0.6;
+      bear.setAttribute("transform", "translate(" + x.toFixed(1) + " " + (y - hop).toFixed(1) + ") rotate(" + tilt.toFixed(1) + ") scale(" + geo.scale + ")");
+
+      if (bubble.classList.contains("show")) {
+        if (now > bubbleUntil) bubble.classList.remove("show");
+        var w = bubbleText.getComputedTextLength() + 16;
+        var bx = clamp(x - w / 2, 2 - geo.pad, geo.W - 4 - w);
+        var by = Math.max(-36 * geo.rem, y - hop - geo.scale * 40 - 24);
+        bubbleRect.setAttribute("width", w.toFixed(1));
+        bubble.setAttribute("transform", "translate(" + bx.toFixed(1) + " " + by.toFixed(1) + ")");
+        bubbleText.setAttribute("x", "8");
+      }
+    }
+    function rest() {
+      legL.setAttribute("transform", "translate(-1.6 -2.4)");
+      legR.setAttribute("transform", "translate(1.6 -2.4)");
+      inner.setAttribute("transform", "");
+      if (performance.now() > waveUntil) {
+        armL.setAttribute("transform", "translate(-7 -15) rotate(20)");
+        armR.setAttribute("transform", "translate(7 -15) rotate(-20)");
+      }
+      face.style.opacity = "";
+    }
+    // short time-based moments (a wave, a hop, a speech bubble) run their own frames, then stop
+    function tick() {
+      if (animRaf) return;
+      animRaf = requestAnimationFrame(function step(now) {
+        animRaf = 0;
+        if (now < waveUntil) armR.setAttribute("transform", "translate(7 -15) rotate(" + (-150 + Math.sin(now / 90) * 22).toFixed(1) + ")");
+        else if (waveUntil && now >= waveUntil) { waveUntil = 0; rest(); }
+        var swiping = swipeAt && now < swipeAt + 900;
+        if (swiping) swipeFrame(now - swipeAt);
+        else if (swipeAt) { swipeAt = 0; cursorArt.style.display = "none"; bear.classList.remove("grumpy"); bear.style.cursor = ""; rest(); }
+        update();
+        if (!animRaf && (now < waveUntil || now < hopUntil || swiping || bubble.classList.contains("show"))) animRaf = requestAnimationFrame(step);
+      });
+    }
+    function wave(now, ms) {
+      if (reduce.matches) return;
+      waveUntil = now + ms;
+      var start = list.querySelector(".t-start");
+      if (start && geo && lastY >= geo.yEnd - 0.5) showBubble(start.dataset.bear, now);
+      tick();
+    }
+    // too many taps and the bear swats the pointer away (a page can't move the real one,
+    // so the real cursor hides over the bear while a cartoon one goes flying)
+    function swipeFrame(t) {
+      var ease = function (v) { return 1 - Math.pow(1 - v, 3); };
+      var a;
+      if (t < 160) a = -20 + 50 * (t / 160);
+      else if (t < 290) a = 30 - 160 * ease((t - 160) / 130);
+      else if (t < 650) a = -130 + 110 * ease((t - 290) / 360);
+      else a = -20;
+      armR.setAttribute("transform", "translate(7 -15) rotate(" + a.toFixed(1) + ")");
+      if (t >= 250 && swipeFrom) {
+        var p = Math.min(1, (t - 250) / 600), e = ease(p);
+        var cx = swipeFrom.x + e * 150, cy = swipeFrom.y - e * 110 + p * p * 60;
+        cursorArt.style.display = "";
+        cursorArt.setAttribute("opacity", (1 - p * p).toFixed(2));
+        cursorArt.setAttribute("transform", "translate(" + cx.toFixed(1) + " " + cy.toFixed(1) + ") rotate(" + (e * 620).toFixed(0) + " 6 9) scale(" + (1 - 0.35 * p).toFixed(2) + ")");
+      }
+    }
+    bear.addEventListener("click", function (ev) {
+      if (reduce.matches) return;
+      var now = performance.now();
+      if (now < lockUntil) return;
+      taps = taps.filter(function (t) { return now - t < 2000; });
+      taps.push(now);
+      if (taps.length >= 5) {
+        taps = [];
+        var r = svg.getBoundingClientRect();
+        swipeFrom = { x: ev.clientX - r.left - 2, y: ev.clientY - r.top - 2 };
+        swipeAt = now; lockUntil = now + 1400;
+        bear.classList.add("grumpy");
+        bear.style.cursor = "none";
+        face.style.opacity = "";
+        cursorArt.setAttribute("transform", "translate(" + swipeFrom.x + " " + swipeFrom.y + ")");
+        cursorArt.setAttribute("opacity", "1");
+        cursorArt.style.display = "";
+        showBubble("Hey!", now);
+        return;
+      }
+      if (now >= hopUntil) hopUntil = now + 380;
+      showBubble("♥", now);
+    });
+
+    window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(queueLayout).observe(list);
+    window.addEventListener("resize", queueLayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueLayout);
+    if (reduce.addEventListener) reduce.addEventListener("change", function () { bubble.classList.remove("show"); rest(); queueLayout(); });
+
+    // a year (or "Coming up") with nothing left under the current filter hides, and so does its jump link
+    function hideEmptyYears() {
+      Array.prototype.forEach.call(list.querySelectorAll(".t-year"), function (y) {
+        y.classList.remove("t-empty");
+        var any = false;
+        for (var n = y.nextElementSibling; n && !n.matches(".t-year, .t-now, .t-start"); n = n.nextElementSibling) {
+          if (n.matches(".t-item, .t-mark") && getComputedStyle(n).display !== "none") { any = true; break; }
+        }
+        y.classList.toggle("t-empty", !any);
+        var link = trail.parentNode.querySelector('.trail-years a[href="#' + y.id + '"]');
+        if (link) link.hidden = !any;
+      });
+    }
+    // printing opens every "More" so nothing is left out, then puts them back
+    window.addEventListener("beforeprint", function () {
+      Array.prototype.forEach.call(trail.querySelectorAll("details"), function (d) { d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; });
+    });
+    window.addEventListener("afterprint", function () {
+      Array.prototype.forEach.call(trail.querySelectorAll("details"), function (d) { d.open = d.dataset.wasOpen === "1"; });
+    });
+
+    // filters
+    var filterBox = trail.parentNode.querySelector(".trail-filters");
+    if (filterBox) filterBox.hidden = false;
+    var status = document.getElementById("trail-status");
+    var buttons = trail.parentNode.querySelectorAll(".trail-filters button");
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(buttons, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        if (b.dataset.filter === "all") delete trail.dataset.filter; else trail.dataset.filter = b.dataset.filter;
+        hideEmptyYears();
+        if (status) {
+          var n = Array.prototype.filter.call(list.querySelectorAll(".t-item, .t-mark"), function (li) { return getComputedStyle(li).display !== "none"; }).length;
+          var nouns = { all: ["stop", "stops"], work: ["work stop", "work stops"], research: ["research stop", "research stops"], projects: ["project", "projects"],
+                        talks: ["talk", "talks"], programs: ["program", "programs"], service: ["service or media stop", "service and media stops"] };
+          var w = nouns[b.dataset.filter] || nouns.all;
+          status.textContent = (b.dataset.filter === "all" ? "Showing all " : "Showing ") + n + " " + w[n === 1 ? 0 : 1];
+        }
+        queueLayout();
+      });
+    });
+
+    // a link straight to a stop (e.g. #latte-coach from the Life page) opens its details
+    function openFromHash() {
+      if (!location.hash) return;
+      var id; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+      var t = document.getElementById(id);
+      var d = t && trail.contains(t) && t.querySelector("details");
+      if (d) d.open = true;
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+
+    layout();
+    if (!reduce.matches && window.scrollY < 10) setTimeout(function () { wave(performance.now(), 1300); }, 500);
+  })();
+
   // ---- CV: save as PDF ----
   document.querySelectorAll("[data-print]").forEach(function (b) {
     b.addEventListener("click", function () { window.print(); });

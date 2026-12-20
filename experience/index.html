@@ -6,7 +6,7 @@
   <title>Experience &amp; Service — Cole Robulack</title>
   <meta name="description" content="Cole Robulack's ventures, engineering work, leadership and service.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/style.css?v=20261219g">
+  <link rel="stylesheet" href="../assets/style.css?v=20261219m">
   <script>
     (function () {
       var d = document.documentElement, t, s;
@@ -92,124 +92,403 @@
     </button>
   </aside>
 
-  <main id="main" class="card-grid">
+  <main id="main" class="timeline-page">
     <h1>Experience &amp; Service</h1>
+    <p class="lede">A path back through time, newest first. Scroll down and the bear walks it with you; stops marked More open for the details.</p>
 
-    <h2 class="year">Ventures</h2>
-    <article class="card">
-      <div class="card-head"><h3>Founder · <a href="https://fireweedai.ca">Fireweed AI</a></h3><span class="badge">Nov 2025 – now</span></div>
-      <div class="meta">Whitehorse, YT</div>
-      <p>An Indigenous-led, Canadian-hosted AI and productivity company serving First Nations governments and Canadian public institutions, with data governance aligned with the OCAP® principles.</p>
-      <ul>
-        <li><a href="https://chat.fireweedai.ca">Farley</a>, an AI assistant that stays off until you turn it on.</li>
-        <li><a href="https://officenord.ca/app">Works</a>, a Canadian alternative to Microsoft 365, opening to the public in 2027.</li>
-        <li>Fireweed’s first product was an AI assistant for the Gwich’in language. I extended its evaluation with English ↔ Teetł’it Gwich’in word and phrase pairs, a check for correct Gwich’in spelling, and adversarial prompts.</li>
-        <li>Two Mitacs-funded research projects, with UBC Okanagan and York University.</li>
-      </ul>
-    </article>
+    <div class="trail-tools">
+      <nav class="trail-years" aria-label="Jump to a year">
+        <a href="#upcoming">Coming up</a><a href="#now">Now</a><a href="#y2026">2026</a><a href="#y2025">2025</a><a href="#y2024">2024</a>
+      </nav>
+      <div class="trail-filters" role="group" aria-label="Show only" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="work" aria-pressed="false">Work</button>
+        <button type="button" data-filter="research" aria-pressed="false">Research</button>
+        <button type="button" data-filter="projects" aria-pressed="false">Projects</button>
+        <button type="button" data-filter="talks" aria-pressed="false">Talks</button>
+        <button type="button" data-filter="programs" aria-pressed="false">Programs</button>
+        <button type="button" data-filter="service" aria-pressed="false">Service &amp; media</button>
+      </div>
+      <p class="sr-only" id="trail-status" aria-live="polite"></p>
+    </div>
 
-    <h2 class="year">Research</h2>
-    <article class="card">
-      <div class="card-head"><h3>Attestable Jurisdiction</h3><span class="badge">Fall 2026</span></div>
-      <div class="meta">CMPE 401 course paper, UBC Okanagan · sole author</div>
-      <p>Remote attestation tells a data owner what code a confidential cloud workload runs, not which country it runs in. I built a simulated prototype in which the owner’s own checkpoints time signed replies against speed-of-light limits and keep releasing keys only while those checks pass, then tested it against 19 modelled attacks. Location can be bounded when a checkpoint sits closer to the facility than the border is, but an operator who extracts the chip’s device key and runs a copy inside the country passes every timing check, so what remains is hardware custody, not protocol. This is the direction of the master’s research I’m proposing.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Research collaborator · Indigenous data governance</h3><span class="badge">2026 – now</span></div>
-      <div class="meta">Indigenous-led organization · details under NDA</div>
-      <p>Designing a basic framework for secure, community-controlled information management, consistent with OCAP®, so the community keeps ownership and control of its data.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Advisor · Indigenous data governance in AI-ethics education</h3><span class="badge">Apr 2026 – now</span></div>
-      <p>Advising on bringing Indigenous data governance frameworks (OCAP®, CARE, and Métis and Inuit governance) into an AI-ethics teaching platform.</p>
-    </article>
+    <div class="trail" id="trail">
+      <svg class="trail-svg" aria-hidden="true" focusable="false">
+        <g class="tr-tpl" style="display: none">
+          <!-- everyday scenery (origin = where it touches the ground) -->
+          <g data-tpl="spruce">
+            <rect class="f-trunk" x="-1.2" y="-4" width="2.4" height="4"/>
+            <path class="f-spruce" d="M0 -26 L4.8 -18 H2.2 L7 -10.5 H3.4 L8.6 -3.5 H-8.6 L-3.4 -10.5 H-7 L-2.2 -18 H-4.8 Z"/>
+            <path class="k-snow s-winter" d="M-4.8 -18 H4.8 M-7 -10.5 H7 M-8.6 -3.5 H8.6" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="f-snow s-winter" d="M0 -26 L2.7 -21.4 Q0 -20.4 -2.7 -21.4 Z"/>
+          </g>
+          <g data-tpl="aspen">
+            <path class="k-birch" d="M0 0 V-13" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+            <circle class="f-leaf s-summer" cx="0" cy="-17" r="6.5"/><circle class="f-leaf s-summer" cx="-4" cy="-13.5" r="4"/><circle class="f-leaf s-summer" cx="4" cy="-13.5" r="4"/>
+            <circle class="f-bud s-spring" cx="0" cy="-17" r="5.5" opacity="0.55"/><circle class="f-leaf s-spring" cx="-2.5" cy="-18" r="2"/><circle class="f-leaf s-spring" cx="2.8" cy="-15" r="2"/>
+            <circle class="f-gold s-fall" cx="0" cy="-17" r="6.5"/><circle class="f-gold s-fall" cx="-4" cy="-13.5" r="4"/><circle class="f-gold s-fall" cx="4" cy="-13.5" r="4"/>
+            <path class="k-trunk s-winter" d="M0 -9 L-4.5 -15 M0 -11 L4.5 -17 M0 -13 L-1 -19.5 M-4.5 -15 L-6 -17" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+          <g data-tpl="grass">
+            <path class="k-stem s-nowinter" d="M-4 0 Q-3.4 -4 -5.4 -7.5 M-1.2 0 Q-1 -5 0 -9.5 M1.8 0 Q2.6 -4 5 -6.5" fill="none" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="f-drift s-winter" d="M-7 0 Q-5 -4.5 0 -4.8 Q5 -4.5 7 0 Z"/>
+          </g>
+          <g data-tpl="rock">
+            <path class="f-rock" d="M-6.5 0 Q-7 -4.5 -2.5 -6 Q2.5 -7.5 6 -3.5 Q7.5 -0.5 6.5 0 Z"/>
+            <path class="f-snow s-winter" d="M-4.5 -4.8 Q-1 -7.6 3.5 -5.8 Q1 -4.6 -4.5 -4.8 Z"/>
+          </g>
+          <g data-tpl="flower">
+            <path class="k-stem" d="M0 0 V-13" fill="none" stroke-width="1.2" stroke-linecap="round"/>
+            <g class="fw-bloom"><circle class="f-bloom" cx="-1.6" cy="-8" r="1.7"/><circle class="f-bloom" cx="1.6" cy="-10" r="1.7"/><circle class="f-bloom" cx="-1.2" cy="-12" r="1.4"/><circle class="f-bud" cx="0.4" cy="-14.2" r="1.1"/></g>
+            <g class="s-fall"><circle class="f-fluff" cx="-1.5" cy="-11" r="1.7"/><circle class="f-fluff" cx="1.6" cy="-13" r="1.5"/></g>
+            <path class="f-drift s-winter" d="M-5 0 Q-3 -3.4 0 -3.6 Q3 -3.4 5 0 Z"/>
+          </g>
 
-    <h2 class="year">Projects</h2>
-    <article class="card" id="latte-coach">
-      <div class="card-head"><h3>Latte Coach</h3><span class="badge">Nov – Dec 2026</span></div>
-      <div class="meta">ENGR 418 team project with Ezra Krause, UBC Okanagan</div>
-      <p>Can one phone photo tell you whether latte art is good, and whether to work on the milk or the pour? We took 55 phone photos of 35 of our own pours and each scored them blind. A ridge regression on frozen DINOv2 embeddings told good pours from not-good ones with ROC AUC 0.72 (95% CI 0.56–0.84) in cross-validation grouped by cup, which we report as an optimistic estimate. Of ten handcrafted measurements of the milk outline, the ones that tracked our scores drive suggestions for the milk or the pour, shown only when the outline can be trusted.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>CVE-2025-38001 case study</h3><span class="badge">Nov – Dec 2026</span></div>
-      <div class="meta">CMPE 410 Network Security and Encryption · solo term project</div>
-      <p>A use-after-free in the Linux kernel’s HFSC packet scheduler: root cause, threat model, how the patch evolved, and mitigations. In an isolated VM running a vulnerable Debian 12 kernel, a public proof-of-concept run as an unprivileged user corrupted kernel heap memory and crashed the kernel in all three runs; privilege escalation did not reproduce.</p>
-    </article>
-
-    <h2 class="year">Engineering</h2>
-    <article class="card">
-      <div class="card-head"><h3>ENGR 499 Capstone, Team S11</h3><span class="badge">2026 – 2027</span></div>
-      <div class="meta">UBC Okanagan × DIALOG</div>
-      <p>A low-cost airflow-simulation workflow that HVAC engineers can trust and run themselves: OpenFOAM presets, a scaled physical test rig and a handbook, with the presets and rig to be benchmarked against IEA Annex 20.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Asset management co-op · AECOM</h3><span class="badge">Sep 2025 – Apr 2026</span></div>
-      <div class="meta">Burnaby, BC</div>
-      <p>Asset management plans, levels-of-service and risk frameworks for major municipal clients across Canada.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Asset management co-op · Associated Engineering</h3><span class="badge">May – Aug 2025</span></div>
-      <div class="meta">Kelowna, BC</div>
-      <p>Financial analytics, climate resilience work and technical reports for municipal and Indigenous partners; validated data for 3,000+ infrastructure components across five Alberta sites.</p>
-    </article>
-
-    <h2 class="year">Talks</h2>
-    <article class="card">
-      <div class="card-head"><h3>Panelist · NACO Moonshots community call</h3><span class="badge">Dec 17, 2026</span></div>
-      <div class="meta">Online · National Angel Capital Organization</div>
-      <p>Spoke as a 2026 Moonshots founder to organizations nominating ventures for the 2027 program.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Panelist · EU Arctic Forum</h3><span class="badge">Sep 1, 2026</span></div>
-      <div class="meta">Brussels · <a href="https://oceans-and-fisheries.ec.europa.eu/document/download/52cddcf1-038f-469e-b82f-c453afafbeb0_en?filename=2026-09-01-eu-arctic-forum-programme_en%281%29.pdf">“What does security mean? A dialogue across Arctic security dimensions”</a></div>
-      <p>Spoke as a member of the Arctic Youth Dialogue 2026 cohort.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Panelist · Empowering Innovation Spirit Conference</h3><span class="badge">Aug 2026</span></div>
-      <div class="meta">EntrepreNorth · Whitehorse</div>
-      <p>“Land is Livelihood: Climate, Stewardship &amp; Sustainable Business.”</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Moonshots Stage · NACO Summit 2026</h3><span class="badge">May 2026</span></div>
-      <div class="meta">National Arts Centre, Ottawa</div>
-      <p>Presented Fireweed AI as one of <a href="https://www.bnnbloomberg.ca/press-releases/2026/05/12/canadas-top-moonshot-ventures-of-2026-announced-at-naco-summit/">Canada’s Top Moonshot Ventures™ of 2026</a>, nominated by Yukonstruct Society. It was the first time founders from the Yukon took the Moonshots Stage.</p>
-    </article>
-
-    <h2 class="year">Programs</h2>
-    <article class="card">
-      <div class="card-head"><h3>Indigenous Pathfinders in AI · Mila</h3><span class="badge">May – Jul 2026</span></div>
-      <div class="meta">Mila – Quebec AI Institute · Montréal, in person · third cohort</div>
-      <p>A seven-week AI program for First Nations, Inuit and Métis participants. I was on the <a href="https://mila.quebec/en/news/indigenous-pathfinders-in-ai-discover-the-third-cohorts-ideas-in-action">Fieldnote</a> team with Troy Bird, Devon Williams-Gionet and Chase Stark: a case-management tool that turns a few rough lines into a complete case note, flags what’s missing and suggests next steps, with AI kept advisory. We pitched it at Pitch Day during the Indigenous AI Gathering at Mila on July 16, 2026.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Venture Sprint · Mila Ventures</h3><span class="badge">Oct – Dec 2026</span></div>
-      <div class="meta">Mila – Quebec AI Institute · remote track</div>
-      <p>An eight-week program of problem interviews and venture testing, ending with a Demo Day on December 4, 2026.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>FastLane · Vector Institute</h3><span class="badge">2026</span></div>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Arctic Frontiers Student Forum</h3><span class="badge">Jan 31 – Feb 6, 2027</span></div>
-      <div class="meta">Tromsø, Norway</div>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Indigenous Research Mentorship Program · UBC Okanagan</h3><span class="badge">Jan – Apr 2027</span></div>
-    </article>
-
-    <h2 class="year">Leadership &amp; Service</h2>
-    <article class="card">
-      <div class="card-head"><h3>VP Finance Director · Okanagan Marine Robotics (UBC Okanagan)</h3><span class="badge">Sep 2024 – Apr 2026</span></div>
-      <p>Grew the operating budget to about $100K. The team placed 2nd in Canada and 11th internationally at RoboSub 2025.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Arctic Youth Dialogue 2026 · Brussels</h3><span class="badge">Aug 28 – Sep 2, 2026</span></div>
-      <p>One of 33 youth from across the Arctic and Europe who co-created the cohort’s policy recommendations, <a href="https://admin.arcticwwf.org/app/uploads/2026/08/2026-AYD-Policy-Recommendations.pdf"><i>Security Dimensions in the Arctic</i></a>, where I’m quoted under Cultural Sovereignty and Security. Spoke on a panel at the EU Arctic Forum.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h3>Engineering Ambassador · UBC Okanagan</h3><span class="badge">Jun 2024 – May 2025</span></div>
-      <p>Represented UBC Engineering at outreach events, advised prospective students and mentored new students.</p>
-    </article>
+          <!-- places and moments (origin = bottom centre, about 80 x 56) -->
+          <g data-tpl="tromso">
+            <path class="k-aurora-a tr-shimmer" d="M-36 -42 Q-14 -58 6 -45 T38 -50" fill="none" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+            <path class="k-aurora-b tr-shimmer" d="M-32 -35 Q-10 -48 10 -38 T36 -42" fill="none" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+            <path class="f-steel k-outline" d="M-24 0 L-9 -22 L1 0 Z" stroke-width="0.8" stroke-linejoin="round"/><path class="f-steel k-outline" d="M24 0 L9 -22 L-1 0 Z" stroke-width="0.8" stroke-linejoin="round"/>
+            <path class="f-white k-outline" d="M-13 0 L0 -37 L13 0 Z" stroke-width="0.9" stroke-linejoin="round"/>
+            <path class="k-gray" d="M-6.5 0 L0 -18.5 L6.5 0 M0 -37 V0" fill="none" stroke-width="0.8"/>
+            <path class="f-lake" d="M-4 0 L0 -11 L4 0 Z"/>
+            <ellipse class="f-drift" cx="0" cy="0" rx="32" ry="2.6"/>
+          </g>
+          <g data-tpl="campfire">
+            <ellipse class="f-rock" cx="-9" cy="-1" rx="2.6" ry="1.8"/><ellipse class="f-rock" cx="9" cy="-1" rx="2.6" ry="1.8"/>
+            <path class="k-trunk" d="M-8 -0.5 L8 -4.5 M-8 -4.5 L8 -0.5" fill="none" stroke-width="3" stroke-linecap="round"/>
+            <g class="tr-flame"><path class="f-orange" d="M0 -21 Q6.5 -12.5 4.5 -6.5 Q2.6 -2.6 0 -2.6 Q-2.6 -2.6 -4.5 -6.5 Q-6.5 -12.5 0 -21 Z"/>
+            <path class="f-gold2" d="M0 -14 Q3.2 -9.5 2.2 -6.2 Q1.2 -4.2 0 -4.2 Q-1.2 -4.2 -2.2 -6.2 Q-3.2 -9.5 0 -14 Z"/></g>
+          </g>
+          <g data-tpl="fireweed">
+            <g class="k-stem" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M-11 0 V-30"/><path d="M0 0 V-42"/><path d="M10 0 V-27"/>
+              <path d="M-11 -10 Q-15 -12 -16 -15 M0 -14 Q4 -16 6 -19 M0 -22 Q-4 -24 -6 -27 M10 -9 Q14 -11 15 -14" stroke-width="1.3"/></g>
+            <g class="lm-bloom">
+              <circle class="f-bloom" cx="-13" cy="-19" r="2.6"/><circle class="f-bloom" cx="-9" cy="-23" r="2.6"/><circle class="f-bloom" cx="-12.5" cy="-27" r="2.2"/><circle class="f-bud" cx="-11" cy="-31" r="1.6"/>
+              <circle class="f-bloom" cx="-2.4" cy="-28" r="2.8"/><circle class="f-bloom" cx="2.4" cy="-32" r="2.8"/><circle class="f-bloom" cx="-2" cy="-36.5" r="2.4"/><circle class="f-bloom" cx="1.8" cy="-40" r="2"/><circle class="f-bud" cx="0" cy="-43.5" r="1.6"/>
+              <circle class="f-bloom" cx="8" cy="-17" r="2.4"/><circle class="f-bloom" cx="12" cy="-21" r="2.4"/><circle class="f-bloom" cx="8.6" cy="-25" r="2"/><circle class="f-bud" cx="10" cy="-28.5" r="1.5"/>
+            </g>
+            
+            <path class="f-drift s-winter" d="M-20 0 Q-12 -6 0 -6.5 Q12 -6 20 0 Z"/>
+          </g>
+          <g data-tpl="iceberg">
+            <path class="k-lake" d="M-38 -1.5 Q-30 -4.5 -22 -1.5 T-6 -1.5 T10 -1.5 T26 -1.5 T38 -2.5" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="f-ice k-icy" d="M-26 -2 L-17 -18 L-9 -14 L-2 -30 L7 -17 L13 -21 L24 -2 Z" stroke-width="1.2" stroke-linejoin="round"/>
+            <path class="f-white" d="M-2 -30 L1 -24 L-4 -21 Z" opacity="0.8"/>
+            <g transform="translate(12 -21)"><ellipse class="f-white k-outline" cx="0" cy="-3.2" rx="5.2" ry="3.4" stroke-width="0.8"/><rect class="f-white" x="-3.6" y="-1.2" width="2" height="2.4" rx="0.8"/><rect class="f-white" x="1.8" y="-1.2" width="2" height="2.4" rx="0.8"/><circle class="f-white k-outline" cx="5.2" cy="-5.4" r="2.6" stroke-width="0.8"/><circle class="f-white" cx="4.4" cy="-7.8" r="1"/><circle class="f-ink" cx="7.6" cy="-5.2" r="0.5"/><circle class="f-ink" cx="5.9" cy="-5.9" r="0.4"/></g>
+          </g>
+          <g data-tpl="laptop">
+            <rect class="f-ink" x="-13" y="-24" width="26" height="18" rx="1.8"/>
+            <rect class="f-lake" x="-10.6" y="-21.8" width="10" height="6.4" rx="0.8"/><rect class="f-bud" x="0.6" y="-21.8" width="10" height="6.4" rx="0.8"/>
+            <rect class="f-leaf" x="-10.6" y="-14.4" width="10" height="6.4" rx="0.8"/><rect class="f-far" x="0.6" y="-14.4" width="10" height="6.4" rx="0.8"/>
+            <path class="f-gray" d="M-17 0 H17 L14 -5 H-14 Z"/>
+          </g>
+          <g data-tpl="latte">
+            <path class="k-gray tr-steam" d="M-3.5 -26 Q-6 -30 -3.5 -34 M3 -26 Q5.5 -30 3 -34" fill="none" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+            <ellipse class="f-white k-ink" cx="0" cy="-0.5" rx="15" ry="2.6" stroke-width="0.6"/>
+            <path class="k-ink" d="M10 -16 Q17 -16 16 -10 Q15 -6.5 9 -6.5" fill="none" stroke-width="1.6"/>
+            <path class="f-white k-ink" d="M-11 -20 H11 L8.6 -3.6 Q8.4 -2 6.6 -2 H-6.6 Q-8.4 -2 -8.6 -3.6 Z" stroke-width="0.8"/>
+            <ellipse class="f-foam" cx="0" cy="-20" rx="11" ry="2.8"/>
+            <path class="f-white" d="M0 -18.2 C-3 -20.4 -3.8 -22.4 -1.7 -22.6 Q-0.4 -22.7 0 -21.5 Q0.4 -22.7 1.7 -22.6 C3.8 -22.4 3 -20.4 0 -18.2 Z"/>
+          </g>
+          <g data-tpl="atomium">
+            <g class="k-gray" fill="none" stroke-width="1.7" stroke-linecap="round">
+              <path d="M0 -50 L-13 -38 L0 -30 L13 -38 Z M-13 -38 V-22 M13 -38 V-22 M0 -50 V-30 M-13 -22 L0 -30 L13 -22 L0 -12 Z M0 -30 V-12"/>
+              <path d="M-13 -22 L-19 0 M13 -22 L19 0 M0 -12 V0" stroke-width="1.4"/></g>
+            <g class="f-steel k-gray" stroke-width="0.8"><circle cx="0" cy="-50" r="4.4"/><circle cx="-13" cy="-38" r="4.4"/><circle cx="13" cy="-38" r="4.4"/><circle cx="0" cy="-30" r="4.4"/><circle cx="-13" cy="-22" r="4.4"/><circle cx="13" cy="-22" r="4.4"/><circle cx="0" cy="-12" r="4.4"/></g>
+          </g>
+          <g data-tpl="podium">
+            <g class="f-gold2"><circle cx="0" cy="-48" r="1.4"/><circle cx="6" cy="-46.4" r="1.4"/><circle cx="10.4" cy="-42" r="1.4"/><circle cx="12" cy="-36" r="1.4"/><circle cx="10.4" cy="-30" r="1.4"/><circle cx="6" cy="-25.6" r="1.4"/><circle cx="0" cy="-24" r="1.4"/><circle cx="-6" cy="-25.6" r="1.4"/><circle cx="-10.4" cy="-30" r="1.4"/><circle cx="-12" cy="-36" r="1.4"/><circle cx="-10.4" cy="-42" r="1.4"/><circle cx="-6" cy="-46.4" r="1.4"/></g>
+            <path class="f-wood" d="M-9 0 L-7.4 -15 H7.4 L9 0 Z"/><path class="f-trunk" d="M-10 -15 H10 L9 -18 H-9 Z"/>
+            <path class="k-ink" d="M4 -18 Q6.5 -22 3.5 -25" fill="none" stroke-width="1"/><circle class="f-ink" cx="3.3" cy="-25.6" r="1.6"/>
+          </g>
+          <g data-tpl="whitehorse">
+            <path class="f-far2" d="M-38 0 L-16 -32 L4 0 Z"/><path class="f-far" d="M-10 0 L13 -44 L38 0 Z"/>
+            <path class="f-snow k-outline" stroke-width="0.6" stroke-linejoin="round" d="M-16 -32 L-11 -24.6 L-13.6 -26.2 L-16.4 -23.4 L-19 -26.6 L-21 -24.8 Z"/>
+            <path class="f-snow k-outline" stroke-width="0.6" stroke-linejoin="round" d="M13 -44 L19 -32.6 L15.8 -34.6 L12.6 -31 L9.6 -34.8 L7 -32 Z"/>
+            <path class="k-lake" d="M-40 -0.5 Q-20 -4.5 -2 -1 T40 -2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <g data-tpl="biosphere">
+            <circle class="f-glass k-gray" cx="0" cy="-20.5" r="20" stroke-width="1.4"/>
+            <g class="k-gray" fill="none" stroke-width="0.8" opacity="0.85"><ellipse cx="0" cy="-20.5" rx="7" ry="20"/><ellipse cx="0" cy="-20.5" rx="14" ry="20"/><path d="M-17.3 -30.5 H17.3 M-20 -20.5 H20 M-17.3 -10.5 H17.3"/></g>
+            <rect class="f-ground" x="-24" y="-1.4" width="48" height="2.2" rx="1"/>
+          </g>
+          <g data-tpl="ottawa">
+            <path class="f-stone" d="M-24 0 V-11 H-6 V-30 H6 V-11 H24 V0 Z"/>
+            <path class="f-copper" d="M-6 -30 L0 -44 L6 -30 Z"/><circle class="f-white" cx="0" cy="-24.5" r="2.4"/>
+            <path class="k-ink" d="M0 -44 V-50" fill="none" stroke-width="0.8"/><path class="f-red" d="M0 -50 H5 V-47 H0 Z"/>
+            <g class="f-white" opacity="0.7"><rect x="-20" y="-8" width="2" height="3"/><rect x="-15" y="-8" width="2" height="3"/><rect x="-10" y="-8" width="2" height="3"/><rect x="8" y="-8" width="2" height="3"/><rect x="13" y="-8" width="2" height="3"/><rect x="18" y="-8" width="2" height="3"/></g>
+            <g class="tr-rocket" transform="translate(32 -14)">
+              <circle class="f-far" cx="-3" cy="10" r="3"/><circle class="f-far" cx="3" cy="11" r="2.4"/>
+              <path class="f-gold2 tr-flame" d="M-2.4 2 Q0 10 2.4 2 Z"/>
+              <path class="f-red" d="M-4 0 L-7 5 L-4 3.4 Z M4 0 L7 5 L4 3.4 Z"/>
+              <path class="f-white k-ink" d="M0 -19 Q5 -11 4 2 H-4 Q-5 -11 0 -19 Z" stroke-width="0.6"/>
+              <circle class="f-lake k-ink" cx="0" cy="-8.5" r="1.9" stroke-width="0.5"/>
+            </g>
+          </g>
+          <g data-tpl="burnaby">
+            <path class="f-far2" d="M-40 0 L-19 -30 L-4 -14 L13 -36 L40 0 Z"/>
+            <path class="f-snow k-outline" stroke-width="0.6" stroke-linejoin="round" d="M-19 -30 L-15 -24.4 L-17.6 -25.6 L-20 -23.8 L-23 -25.6 Z M13 -36 L17.6 -29.4 L14.6 -30.8 L12 -28.4 L8.6 -30.6 Z"/>
+            <g class="f-tower"><rect x="-14" y="-28" width="8" height="28"/><rect x="-4" y="-40" width="9" height="40"/><rect x="7" y="-22" width="7" height="22"/></g>
+            <g class="f-white" opacity="0.6"><rect x="-12.5" y="-24" width="5" height="1.2"/><rect x="-12.5" y="-19" width="5" height="1.2"/><rect x="-12.5" y="-14" width="5" height="1.2"/><rect x="-2.5" y="-36" width="6" height="1.2"/><rect x="-2.5" y="-31" width="6" height="1.2"/><rect x="-2.5" y="-26" width="6" height="1.2"/><rect x="-2.5" y="-21" width="6" height="1.2"/><rect x="8.4" y="-18" width="4.2" height="1.2"/><rect x="8.4" y="-13" width="4.2" height="1.2"/></g>
+          </g>
+          <g data-tpl="kelowna">
+            <path class="f-hill" d="M-40 -3 Q-24 -24 -6 -9 Q12 -22 40 -3 Z"/>
+            <ellipse class="f-lake" cx="0" cy="-3" rx="38" ry="5.5"/>
+            <g class="k-ogo" fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M-22 -4.5 Q-18 -14 -14 -4.5"/><path d="M-8 -4.5 Q-4 -14 0 -4.5"/><path d="M6 -4.5 Q7 -13 12 -15"/></g>
+            <circle class="f-ogo" cx="14" cy="-15.5" r="3.6"/><circle class="f-white" cx="15.2" cy="-16.6" r="1.1"/><circle class="f-ink" cx="15.5" cy="-16.5" r="0.55"/>
+          </g>
+          <g data-tpl="sub">
+            <path class="k-lake" d="M-36 -3 Q-30 -6 -24 -3 T-12 -3 T0 -3 T12 -3 T24 -3 T36 -3" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+            <circle class="f-lake" cx="13" cy="-27" r="1.7"/><circle class="f-lake" cx="16" cy="-33" r="1.2"/>
+            <path class="k-ink" d="M1 -22 V-29 H5" fill="none" stroke-width="1"/>
+            <rect class="f-sub" x="-4.5" y="-23" width="9" height="6" rx="1.6"/>
+            <ellipse class="f-sub" cx="0" cy="-14" rx="15" ry="6.4"/>
+            <path class="f-gray" d="M-15 -14 L-19.5 -18 V-10 Z"/>
+            <g class="f-lake k-ink" stroke-width="0.5"><circle cx="-6" cy="-14" r="2"/><circle cx="0" cy="-14" r="2"/><circle cx="6" cy="-14" r="2"/></g>
+          </g>
+          <g data-tpl="sign">
+            <path class="k-trunk" d="M0 0 V-22" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="f-wood" d="M-14 -26 H11 L15 -21.5 L11 -17 H-14 Z"/>
+            <text class="tr-signtext" x="-1" y="-19.4" text-anchor="middle">START</text>
+          </g>
+        </g>
+        <g class="tr-scenery"></g>
+        <g class="tr-lines"></g>
+        <path class="tr-walked" d=""/>
+        <g class="tr-scenes"></g>
+        <g class="tr-nodes"></g>
+        <g id="trail-bear" transform="translate(0 -100)">
+          <g class="tb-in">
+            <g class="tb-l1" transform="translate(-1.6 -2.4)"><rect class="bear-dark" x="-6.2" y="-7.5" width="4.8" height="8" rx="2.3"/></g>
+            <g class="tb-l2" transform="translate(1.6 -2.4)"><rect class="bear-dark" x="1.4" y="-7.5" width="4.8" height="8" rx="2.3"/></g>
+            <ellipse class="bear-fur" cx="0" cy="-10.5" rx="8" ry="8.2"/>
+            <ellipse class="bear-light" cx="0" cy="-9" rx="4.8" ry="5.2"/>
+            <g class="tb-al" transform="translate(-7 -15) rotate(20)"><ellipse class="bear-dark" cx="0" cy="3.6" rx="2.5" ry="4.3"/></g>
+            <g class="tb-ar" transform="translate(7 -15) rotate(-20)"><ellipse class="bear-dark" cx="0" cy="3.6" rx="2.5" ry="4.3"/></g>
+            <path class="bear-scarf tb-scarf" d="M-6.5 -17.2 Q0 -14.2 6.5 -17.2 L6.8 -15 Q0 -11.8 -6.8 -15 Z"/>
+            <path class="bear-scarf tb-scarf" d="M3 -15.2 L5.6 -9.6 L8 -10.6 L5.8 -15.6 Z"/>
+            <g transform="translate(0 -23)">
+              <circle class="bear-fur" cx="-6.2" cy="-6.4" r="3.2"/><circle class="bear-pink" cx="-6.2" cy="-6.4" r="1.6"/>
+              <circle class="bear-fur" cx="6.2" cy="-6.4" r="3.2"/><circle class="bear-pink" cx="6.2" cy="-6.4" r="1.6"/>
+              <circle class="bear-fur" cx="0" cy="0" r="8.6"/>
+              <g class="tb-face">
+                <ellipse class="bear-light" cx="0" cy="2.8" rx="3.8" ry="2.9"/>
+                <ellipse class="bear-ink" cx="0" cy="1.6" rx="1.4" ry="1"/>
+                <path class="bear-ink-line" d="M0 2.6 V3.5 M-1.3 4 Q0 5 1.3 4" fill="none" stroke-width="0.5" stroke-linecap="round"/>
+                <circle class="bear-ink" cx="-3.2" cy="-1.2" r="1.15"/><circle class="bear-ink" cx="3.2" cy="-1.2" r="1.15"/>
+                <circle fill="#ffffff" cx="-2.8" cy="-1.6" r="0.38"/><circle fill="#ffffff" cx="3.6" cy="-1.6" r="0.38"/>
+                <circle class="bear-pink" cx="-5.2" cy="2.2" r="1.3" opacity="0.55"/><circle class="bear-pink" cx="5.2" cy="2.2" r="1.3" opacity="0.55"/>
+                <path class="tb-brow bear-ink-line" d="M-5 -3.6 L-1.7 -2.3 M5 -3.6 L1.7 -2.3" fill="none" stroke-width="0.75" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g class="tr-bubble"><rect rx="10" ry="10" height="22"/><text y="15.5"></text></g>
+        <g class="tr-cursor" style="display: none"><path d="M0 0 L0 17 L4.6 12.8 L7.6 19.6 L10.4 18.4 L7.4 11.6 L13 11.4 Z" stroke-width="1.2" stroke-linejoin="round"/></g>
+      </svg>
+      <ol class="trail-list">
+    <li class="t-year t-future" id="upcoming"><h2>Coming up</h2></li>
+    <li class="t-item" data-type="programs" data-bear="Tromsø!" data-scene="tromso">
+      <article class="card t-card">
+        <span class="t-type">Program</span>
+        <div class="card-head"><h3>Arctic Frontiers Student Forum</h3><span class="badge">Jan 31 – Feb 6, 2027</span></div>
+        <div class="meta">Tromsø, Norway</div>
+      </article>
+    </li>
+    <li class="t-item" data-type="programs">
+      <article class="card t-card">
+        <span class="t-type">Program</span>
+        <div class="card-head"><h3>Indigenous Research Mentorship Program · UBC Okanagan</h3><span class="badge">Jan – Apr 2027</span></div>
+      </article>
+    </li>
+    <li class="t-now" id="now" data-scene="campfire"><h2 class="t-now-label">Now</h2></li>
+    <li class="t-item t-role" data-type="work" data-rail="fireweed" data-lane="0" data-edge="end" style="--rail: var(--r-fireweed)" data-bear="Fireweed!" data-scene="fireweed">
+      <article class="card t-card">
+        <span class="t-type">Role</span>
+        <div class="card-head"><h3>Founder · <a href="https://fireweedai.ca">Fireweed AI</a></h3><span class="badge">Nov 2025 – now</span></div>
+        <div class="meta">Whitehorse, YT</div>
+        <p>An Indigenous-led, Canadian-hosted AI and productivity company serving First Nations governments and Canadian public institutions, with data governance aligned with the OCAP® principles.</p>
+        <details class="t-more"><summary><span class="t-open">More</span><span class="t-close">Less</span><span class="sr-only"> about Fireweed AI</span></summary>
+          <div class="t-more-body"><ul><li><a href="https://chat.fireweedai.ca">Farley</a>, an AI assistant that stays off until you turn it on.</li><li><a href="https://officenord.ca/app">Works</a>, a Canadian alternative to Microsoft 365, opening to the public in 2027.</li><li>Fireweed’s first product was an AI assistant for the Gwich’in language. I extended its evaluation with English ↔ Teetł’it Gwich’in word and phrase pairs, a check for correct Gwich’in spelling, and adversarial prompts.</li><li>Two Mitacs-funded research projects, with UBC Okanagan and York University.</li></ul></div>
+        </details>
+      </article>
+    </li>
+    <li class="t-item t-role" data-type="work" data-rail="capstone" data-lane="1" data-edge="end" style="--rail: var(--r-capstone)">
+      <article class="card t-card">
+        <span class="t-type">Engineering</span>
+        <div class="card-head"><h3>ENGR 499 Capstone, Team S11</h3><span class="badge">2026 – 2027</span></div>
+        <div class="meta">UBC Okanagan × DIALOG</div>
+        <p>A low-cost airflow-simulation workflow that HVAC engineers can trust and run themselves.</p>
+        <details class="t-more"><summary><span class="t-open">More</span><span class="t-close">Less</span><span class="sr-only"> about the capstone</span></summary>
+          <div class="t-more-body"><p>OpenFOAM presets, a scaled physical test rig and a handbook, with the presets and rig to be benchmarked against IEA Annex 20.</p></div>
+        </details>
+      </article>
+    </li>
+    <li class="t-item" data-type="research">
+      <article class="card t-card">
+        <span class="t-type">Research</span>
+        <div class="card-head"><h3>Research collaborator · Indigenous data governance</h3><span class="badge">2026 – now</span></div>
+        <div class="meta">Indigenous-led organization · details under NDA</div>
+        <p>Designing a basic framework for secure, community-controlled information management, consistent with OCAP®, so the community keeps ownership and control of its data.</p>
+      </article>
+    </li>
+    <li class="t-item" data-type="research">
+      <article class="card t-card">
+        <span class="t-type">Research</span>
+        <div class="card-head"><h3>Advisor · Indigenous data governance in AI-ethics education</h3><span class="badge">Apr 2026 – now</span></div>
+        <p>Advising on bringing Indigenous data governance frameworks (OCAP®, CARE, and Métis and Inuit governance) into an AI-ethics teaching platform.</p>
+      </article>
+    </li>
+    <li class="t-year" id="y2026"><h2>2026</h2></li>
+    <li class="t-item" data-type="media service" data-bear="Interview!" data-scene="iceberg">
+      <article class="card t-card">
+        <span class="t-type">Media</span>
+        <div class="card-head"><h3>Interviewed for <i>The Circle</i></h3><span class="badge">Dec 18, 2026</span></div>
+        <div class="meta">WWF Global Arctic Programme’s magazine</div>
+        <p><a href="https://www.arcticwwf.org/the-circle/stories/a-new-generation-brings-hope-to-the-arctic/">“A new generation brings hope to the Arctic”</a>, in <i>The Circle</i> 4.2026.</p>
+      </article>
+    </li>
+    <li class="t-item" data-type="talks" data-scene="laptop">
+      <article class="card t-card">
+        <span class="t-type">Talk</span>
+        <div class="card-head"><h3>Panelist · NACO Moonshots community call</h3><span class="badge">Dec 17, 2026</span></div>
+        <div class="meta">Online · National Angel Capital Organization</div>
+        <p>Spoke as a 2026 Moonshots founder to organizations nominating ventures for the 2027 program.</p>
+      </article>
+    </li>
+    <li class="t-mark" data-type="work" data-rail="capstone" data-edge="mid" style="--rail: var(--r-capstone)"><span class="t-date">Dec 2026</span> Finished Term 1 of the capstone with <a href="https://dialogdesign.ca/">DIALOG</a>: scope and design specifications are done, and Team S11 is now in concept design.</li>
+    <li class="t-item" data-type="programs" data-bear="Demo Day!">
+      <article class="card t-card">
+        <span class="t-type">Program</span>
+        <div class="card-head"><h3>Venture Sprint · Mila Ventures</h3><span class="badge">Oct – Dec 2026</span></div>
+        <div class="meta">Mila – Quebec AI Institute · remote track</div>
+        <p>An eight-week program of problem interviews and venture testing, ending with a Demo Day on December 4, 2026.</p>
+      </article>
+    </li>
+    <li class="t-item" data-type="projects" data-bear="Latte?" data-scene="latte">
+      <article class="card t-card" id="latte-coach">
+        <span class="t-type">Project</span>
+        <div class="card-head"><h3>Latte Coach</h3><span class="badge">Nov – Dec 2026</span></div>
+        <div class="meta">ENGR 418 team project with Ezra Krause, UBC Okanagan</div>
+        <p>Can one phone photo tell you whether latte art is good, and whether to work on the milk or the pour?</p>
+        <details class="t-more"><summary><span class="t-open">More</span><span class="t-close">Less</span><span class="sr-only"> about Latte Coach</span></summary>
+          <div class="t-more-body"><p>We took 55 phone photos of 35 of our own pours and each scored them blind. A ridge regression on frozen DINOv2 embeddings told good pours from not-good ones with ROC AUC 0.72 (95% CI 0.56–0.84) in cross-validation grouped by cup, which we report as an optimistic estimate. Of ten handcrafted measurements of the milk outline, the ones that tracked our scores drive suggestions for the milk or the pour, shown only when the outline can be trusted.</p></div>
+        </details>
+      </article>
+    </li>
+    <li class="t-item" data-type="projects">
+      <article class="card t-card">
+        <span class="t-type">Project</span>
+        <div class="card-head"><h3>CVE-2025-38001 case study</h3><span class="badge">Nov – Dec 2026</span></div>
+        <div class="meta">CMPE 410 Network Security and Encryption · solo term project</div>
+        <p>A use-after-free in the Linux kernel’s HFSC packet scheduler: root cause, threat model, how the patch evolved, and mitigations.</p>
+        <details class="t-more"><summary><span class="t-open">More</span><span class="t-close">Less</span><span class="sr-only"> about the CVE-2025-38001 case study</span></summary>
+          <div class="t-more-body"><p>In an isolated VM running a vulnerable Debian 12 kernel, a public proof-of-concept run as an unprivileged user corrupted kernel heap memory and crashed the kernel in all three runs; privilege escalation did not reproduce.</p></div>
+        </details>
+      </article>
+    </li>
+    <li class="t-item" data-type="research">
+      <article class="card t-card">
+        <span class="t-type">Research</span>
+        <div class="card-head"><h3>Attestable Jurisdiction</h3><span class="badge">Fall 2026</span></div>
+        <div class="meta">CMPE 401 course paper, UBC Okanagan · sole author</div>
+        <p>Remote attestation tells a data owner what code a confidential cloud workload runs, not which country it runs in.</p>
+        <details class="t-more"><summary><span class="t-open">More</span><span class="t-close">Less</span><span class="sr-only"> about Attestable Jurisdiction</span></summary>
+          <div class="t-more-body"><p>I built a simulated prototype in which the owner’s own checkpoints time signed replies against speed-of-light limits and keep releasing keys only while those checks pass, then tested it against 19 modelled attacks. Location can be bounded when a checkpoint sits closer to the facility than the border is, but an operator who extracts the chip’s device key and runs a copy inside the country passes every timing check, so what remains is hardware custody, not protocol. This is the direction of the master’s research I’m proposing.</p></div>
+        </details>
+      </article>
+    </li>
+    <li class="t-mark" data-type="work" data-rail="capstone" data-edge="mid" style="--rail: var(--r-capstone)"><span class="t-date">Oct 27, 2026</span> After DIALOG’s feedback at our first milestone meeting, our capstone team merged its three competing concepts into one scope.</li>
+    <li class="t-mark" data-type="work" data-rail="capstone" data-edge="start" style="--rail: var(--r-capstone)"><span class="t-date">Fall 2026</span> Started the ENGR 499 capstone with DIALOG.</li>
+    <li class="t-item" data-type="service" data-bear="Brussels!" data-scene="atomium">
+      <article class="card t-card">
+        <span class="t-type">Service</span>
+        <div class="card-head"><h3>Arctic Youth Dialogue 2026 · Brussels</h3><span class="badge">Aug 28 – Sep 2, 2026</span></div>
+        <p>One of 33 youth from across the Arctic and Europe who co-created the cohort’s policy recommendations, <a href="https://admin.arcticwwf.org/app/uploads/2026/08/2026-AYD-Policy-Recommendations.pdf"><i>Security Dimensions in the Arctic</i></a>, where I’m quoted under Cultural Sovereignty and Security.</p>
+      </article>
+    </li>
+    <li class="t-item" data-type="talks" data-scene="podium">
+      <article class="card t-card">
+        <span class="t-type">Talk</span>
+        <div class="card-head"><h3>Panelist · EU Arctic Forum</h3><span class="badge">Sep 1, 2026</span></div>
+        <div class="meta">Brussels · <a href="https://oceans-and-fisheries.ec.europa.eu/document/download/52cddcf1-038f-469e-b82f-c453afafbeb0_en?filename=2026-09-01-eu-arctic-forum-programme_en%281%29.pdf">“What does security mean? A dialogue across Arctic security dimensions”</a></div>
+        <p>Spoke as a member of the Arctic Youth Dialogue 2026 cohort.</p>
+      </article>
+    </li>
+    <li class="t-item" data-type="talks" data-bear="Whitehorse!" data-scene="whitehorse">
+      <article class="card t-card">
+        <span class="t-type">Talk</span>
+        <div class="card-head"><h3>Panelist · Empowering Innovation Spirit Conference</h3><span class="badge">Aug 2026</span></div>
+        <div class="meta">EntrepreNorth · Whitehorse</div>
+        <p>“Land is Livelihood: Climate, Stewardship &amp; Sustainable Business.”</p>
+      </article>
+    </li>
+    <li class="t-item" data-type="programs" data-bear="Montréal!" data-scene="biosphere">
+      <article class="card t-card">
+        <span class="t-type">Program</span>
+        <div class="card-head"><h3>Indigenous Pathfinders in AI · Mila</h3><span class="badge">May – Jul 2026</span></div>
+        <div class="meta">Mila – Quebec AI Institute · Montréal, in person · third cohort</div>
+        <p>A seven-week AI program for First Nations, Inuit and Métis participants.</p>
+        <details class="t-more"><summary><span class="t-open">More</span><span class="t-close">Less</span><span class="sr-only"> about Indigenous Pathfinders in AI</span></summary>
+          <div class="t-more-body"><p>I was on the <a href="https://mila.quebec/en/news/indigenous-pathfinders-in-ai-discover-the-third-cohorts-ideas-in-action">Fieldnote</a> team with Troy Bird, Devon Williams-Gionet and Chase Stark: a case-management tool that turns a few rough lines into a complete case note, flags what’s missing and suggests next steps, with AI kept advisory. We pitched it at Pitch Day during the Indigenous AI Gathering at Mila on July 16, 2026.</p></div>
+        </details>
+      </article>
+    </li>
+    <li class="t-item" data-type="talks" data-bear="Moonshot!" data-scene="ottawa">
+      <article class="card t-card">
+        <span class="t-type">Talk</span>
+        <div class="card-head"><h3>Moonshots Stage · NACO Summit 2026</h3><span class="badge">May 2026</span></div>
+        <div class="meta">National Arts Centre, Ottawa</div>
+        <p>Presented Fireweed AI as one of <a href="https://www.bnnbloomberg.ca/press-releases/2026/05/12/canadas-top-moonshot-ventures-of-2026-announced-at-naco-summit/">Canada’s Top Moonshot Ventures™ of 2026</a>, nominated by Yukonstruct Society. It was the first time founders from the Yukon took the Moonshots Stage.</p>
+      </article>
+    </li>
+    <li class="t-item t-role" data-type="work" data-rail="aecom" data-lane="2" data-edge="end" style="--rail: var(--r-aecom)" data-scene="burnaby">
+      <article class="card t-card">
+        <span class="t-type">Role</span>
+        <div class="card-head"><h3>Asset management co-op · AECOM</h3><span class="badge">Sep 2025 – Apr 2026</span></div>
+        <div class="meta">Burnaby, BC</div>
+        <p>Asset management plans, levels-of-service and risk frameworks for major municipal clients across Canada.</p>
+      </article>
+    </li>
+    <li class="t-item t-role" data-type="service" data-rail="okmr" data-lane="1" data-edge="end" style="--rail: var(--r-okmr)" data-bear="RoboSub!" data-scene="sub">
+      <article class="card t-card">
+        <span class="t-type">Leadership</span>
+        <div class="card-head"><h3>VP Finance Director · Okanagan Marine Robotics (UBC Okanagan)</h3><span class="badge">Sep 2024 – Apr 2026</span></div>
+        <p>Grew the operating budget to about $100K. The team placed 2nd in Canada and 11th internationally at RoboSub 2025.</p>
+      </article>
+    </li>
+    <li class="t-item" data-type="programs">
+      <article class="card t-card">
+        <span class="t-type">Program</span>
+        <div class="card-head"><h3>FastLane · Vector Institute</h3><span class="badge">2026</span></div>
+      </article>
+    </li>
+    <li class="t-year" id="y2025"><h2>2025</h2></li>
+    <li class="t-mark" data-type="work" data-rail="fireweed" data-edge="start" style="--rail: var(--r-fireweed)"><span class="t-date">Nov 2025</span> Founded <a href="https://fireweedai.ca">Fireweed AI</a>.</li>
+    <li class="t-mark" data-type="work" data-rail="aecom" data-edge="start" style="--rail: var(--r-aecom)"><span class="t-date">Sep 2025</span> Started the asset management co-op at AECOM.</li>
+    <li class="t-item t-role" data-type="work" data-rail="assoc" data-lane="0" data-edge="end" style="--rail: var(--r-assoc)" data-scene="kelowna">
+      <article class="card t-card">
+        <span class="t-type">Role</span>
+        <div class="card-head"><h3>Asset management co-op · Associated Engineering</h3><span class="badge">May – Aug 2025</span></div>
+        <div class="meta">Kelowna, BC</div>
+        <p>Financial analytics, climate resilience work and technical reports for municipal and Indigenous partners; validated data for 3,000+ infrastructure components across five Alberta sites.</p>
+      </article>
+    </li>
+    <li class="t-mark" data-type="work" data-rail="assoc" data-edge="start" style="--rail: var(--r-assoc)"><span class="t-date">May 2025</span> Started the asset management co-op at Associated Engineering.</li>
+    <li class="t-item t-role" data-type="service" data-rail="ambassador" data-lane="2" data-edge="end" style="--rail: var(--r-ambassador)">
+      <article class="card t-card">
+        <span class="t-type">Service</span>
+        <div class="card-head"><h3>Engineering Ambassador · UBC Okanagan</h3><span class="badge">Jun 2024 – May 2025</span></div>
+        <p>Represented UBC Engineering at outreach events, advised prospective students and mentored new students.</p>
+      </article>
+    </li>
+    <li class="t-year" id="y2024"><h2>2024</h2></li>
+    <li class="t-mark" data-type="service" data-rail="okmr" data-edge="start" style="--rail: var(--r-okmr)"><span class="t-date">Sep 2024</span> Became VP Finance Director of Okanagan Marine Robotics.</li>
+    <li class="t-mark" data-type="service" data-rail="ambassador" data-edge="start" style="--rail: var(--r-ambassador)"><span class="t-date">Jun 2024</span> Became a UBC Engineering Ambassador.</li>
+    <li class="t-start" data-bear="Hi!" data-scene="sign"><span class="t-start-label">Start of the path</span></li>
+      </ol>
+    </div>
 
     <h2>Skills</h2>
     <h3>Technical</h3>
@@ -239,6 +518,6 @@
     <footer class="footer">© 2026 Cole Robulack. Built between Kelowna and Whitehorse. No trackers, no cookies, and nothing on this page loads from another server.</footer>
   </main>
 </div>
-<script src="../assets/site.js?v=20261219g"></script>
+<script src="../assets/site.js?v=20261219m"></script>
 </body>
 </html>
